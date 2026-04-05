@@ -1,226 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cryptisio | Premium Digital Asset Strategy</title>
-    <meta name="description" content="Actionable intelligence for modern business. Integrate blockchain into your operations, treasury, and international payroll.">
-    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1490/1490847.png" type="image/png">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-        
-        html { font-size: 12px; } 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background: linear-gradient(180deg, #02040a 0%, #0a0f1d 30%, #050714 70%, #02040a 100%);
-            color: #f8fafc; 
-            line-height: 1.8; 
-            overflow-x: hidden; 
-        }
-        a { color: #3b82f6; text-decoration: none; font-weight: 600; transition: all 0.3s ease; cursor: pointer; }
-        a:hover { color: #60a5fa; text-shadow: 0 0 15px rgba(96, 165, 250, 0.4); }
-
-        nav { 
-            background: rgba(2, 4, 10, 0.7); 
-            backdrop-filter: blur(24px); 
-            -webkit-backdrop-filter: blur(24px);
-            padding: 25px 5%; 
-            display: flex; justify-content: space-between; align-items: center; 
-            position: fixed; top: 0; width: 100%; z-index: 1000; 
-            box-shadow: 0 15px 50px rgba(0,0,0,0.5);
-        }
-        .logo { display: flex; align-items: center; gap: 12px; font-size: 2rem; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; color: #ffffff; cursor: pointer; letter-spacing: -1px; }
-        .logo img { width: 42px; height: 42px; filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.8)); }
-        .nav-links { display: flex; gap: 50px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; }
-        .nav-links a { color: #cbd5e1; text-transform: uppercase; letter-spacing: 2px; font-size: 1.1rem; }
-        .nav-links a:hover { color: #ffffff; }
-
-        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; text-align: center; padding: 0 5%; }
-        
-        .crypto-anim { position: absolute; font-weight: 800; color: rgba(255, 255, 255, 0.08); text-shadow: 0 0 40px rgba(255,255,255,0.15); animation: float 12s ease-in-out infinite; z-index: 1; user-select: none; font-family: sans-serif; }
-        .c1 { top: 12%; left: 8%; font-size: 14rem; animation-delay: 0s; color: rgba(59, 130, 246, 0.08); }
-        .c2 { top: 15%; right: 8%; font-size: 12rem; animation-delay: 2s; }
-        .c3 { top: 45%; left: 4%; font-size: 10rem; animation-delay: 4s; }
-        .c4 { top: 50%; right: 5%; font-size: 16rem; animation-delay: 1s; color: rgba(139, 92, 246, 0.08); }
-        .c5 { bottom: 12%; left: 12%; font-size: 13rem; animation-delay: 3s; }
-        .c6 { bottom: 18%; right: 12%; font-size: 11rem; animation-delay: 5s; }
-        .c7 { top: 8%; left: 50%; margin-left: -5rem; font-size: 8rem; animation-delay: 1.5s; color: rgba(255, 215, 0, 0.05); }
-        .c8 { bottom: 10%; left: 50%; margin-left: -7rem; font-size: 14rem; animation-delay: 2.5s; }
-        @keyframes float { 0% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-40px) rotate(8deg); } 100% { transform: translateY(0) rotate(0deg); } }
-
-        .glow-orb { position: absolute; border-radius: 50%; filter: blur(160px); z-index: 0; opacity: 0.5; }
-        .orb-1 { top: -10%; left: -10%; width: 60vw; height: 60vw; background: rgba(37, 99, 235, 0.25); }
-        .orb-2 { bottom: -10%; right: -10%; width: 70vw; height: 70vw; background: rgba(124, 58, 237, 0.2); }
-        .orb-3 { top: 40%; left: 30%; width: 50vw; height: 50vw; background: rgba(14, 165, 233, 0.15); }
-        
-        .hero-content { position: relative; z-index: 10; max-width: 1500px; }
-        .badge { display: inline-block; background: rgba(59, 130, 246, 0.15); box-shadow: 0 0 30px rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 14px 28px; border-radius: 50px; font-size: 1.2rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; margin-bottom: 40px; letter-spacing: 2px; text-transform: uppercase; }
-        .hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 8.5rem; font-weight: 800; margin-bottom: 40px; line-height: 1.05; letter-spacing: -3px; color: #ffffff; text-shadow: 0 30px 60px rgba(0,0,0,0.6); }
-        .hero p { font-size: 2rem; color: #94a3b8; font-weight: 400; max-width: 1100px; margin: 0 auto; line-height: 1.8; }
-
-        .page { display: none; opacity: 0; transition: opacity 0.4s ease; padding-top: 140px; padding-bottom: 140px; }
-        .page.active { display: block; opacity: 1; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-        .section { padding: 120px 5%; position: relative; z-index: 5; }
-        .section-header { text-align: center; max-width: 1200px; margin: 0 auto 100px auto; }
-        .section-header h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 5rem; font-weight: 800; letter-spacing: -2px; margin-bottom: 30px; line-height: 1.1; color: #ffffff; }
-        .section-header p { font-size: 1.6rem; color: #94a3b8; line-height: 1.7; }
-        
-        .reveal { opacity: 0; transform: translateY(60px); transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        .reveal-delay-1 { transition-delay: 0.15s; }
-        .reveal-delay-2 { transition-delay: 0.3s; }
-
-        .glass-card { background: rgba(255, 255, 255, 0.02); box-shadow: 0 30px 70px rgba(0,0,0,0.4); padding: 70px; border-radius: 50px; backdrop-filter: blur(16px); transition: transform 0.4s ease, background 0.4s ease; display: flex; flex-direction: column; justify-content: center; }
-        .glass-card:hover { transform: translateY(-15px); background: rgba(255, 255, 255, 0.04); }
-
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; max-width: 1800px; margin: 0 auto; }
-        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; max-width: 1800px; margin: 0 auto; }
-        .col-span-2 { grid-column: span 2; }
-        
-        .metric-title { font-family: 'Plus Jakarta Sans', sans-serif; color: #94a3b8; font-size: 1.4rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; font-weight: 700; text-align: center; }
-        .metric-vs { display: flex; flex-direction: column; align-items: center; gap: 20px; }
-        .metric-legacy { color: #ef4444; font-size: 1.6rem; font-weight: 700; text-decoration: line-through; opacity: 0.7; }
-        .metric-web3 { color: #10b981; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 5rem; font-weight: 800; letter-spacing: -2px; line-height: 1; text-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
-
-        .glass-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 3.2rem; color: #ffffff; margin-bottom: 30px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
-        .glass-card p { color: #94a3b8; font-size: 1.5rem; line-height: 1.8; margin-bottom: 25px; }
-
-        .calc-container { background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%); border-radius: 60px; padding: 100px; max-width: 1600px; margin: 0 auto; box-shadow: 0 40px 80px rgba(0,0,0,0.5); text-align: center; }
-        .calc-container input[type=range] { width: 100%; max-width: 800px; margin: 50px 0; -webkit-appearance: none; background: rgba(255,255,255,0.1); height: 12px; border-radius: 10px; outline: none; }
-        .calc-container input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 40px; height: 40px; border-radius: 50%; background: #3b82f6; cursor: pointer; box-shadow: 0 0 20px rgba(59, 130, 246, 0.8); }
-        .calc-results { display: flex; justify-content: center; gap: 80px; margin-top: 50px; }
-        .calc-stat { display: flex; flex-direction: column; }
-        .calc-stat span { font-size: 1.5rem; color: #94a3b8; margin-bottom: 10px; font-family: 'Plus Jakarta Sans', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;}
-        .calc-stat strong { font-size: 4.5rem; color: white; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -1px;}
-        .calc-stat.savings strong { color: #10b981; text-shadow: 0 0 30px rgba(16, 185, 129, 0.4); }
-
-        .pulse-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; max-width: 1800px; margin: 0 auto; }
-        .pulse-card { background: rgba(255,255,255,0.01); padding: 50px 40px; border-radius: 40px; text-align: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); }
-        .pulse-card h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; color: #64748b; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; font-weight: 700;}
-        .pulse-card .data { font-size: 3.5rem; font-weight: 800; color: white; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -1px; }
-        .pulse-card .trend { color: #10b981; font-size: 1.2rem; margin-top: 10px; font-weight: 600; }
-
-        .service-icon { font-size: 4rem; margin-bottom: 30px; }
-
-        .faq-container { max-width: 1200px; margin: 0 auto; }
-        .faq-item { background: rgba(255,255,255,0.02); margin-bottom: 25px; border-radius: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); overflow: hidden; transition: background 0.3s; border: 1px solid rgba(255,255,255,0.02); }
-        .faq-item:hover { background: rgba(255,255,255,0.04); }
-        .faq-question { padding: 35px 40px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.8rem; font-weight: 700; color: #ffffff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; letter-spacing: -0.5px; }
-        .faq-question::after { content: '▼'; font-size: 1.4rem; color: #3b82f6; transition: transform 0.4s ease; }
-        .faq-item.active .faq-question::after { transform: rotate(180deg); color: #60a5fa; }
-        .faq-answer { max-height: 0; padding: 0 40px; color: #94a3b8; font-size: 1.4rem; transition: max-height 0.5s ease, padding 0.5s ease; opacity: 0; }
-        .faq-item.active .faq-answer { max-height: 800px; padding: 0 40px 40px 40px; opacity: 1; }
-
-        .compact-news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 40px; max-width: 1600px; margin: 0 auto; }
-        .compact-news-card { position: relative; overflow: hidden; border-radius: 35px; padding: 40px; background: rgba(255,255,255,0.02); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; min-height: 380px; transition: transform 0.4s ease; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-        .compact-news-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(2, 4, 10, 1) 0%, rgba(2, 4, 10, 0.3) 100%); z-index: 1; transition: opacity 0.3s; }
-        .compact-news-card:hover { transform: scale(1.02) translateY(-10px); }
-        .compact-news-card .content { position: relative; z-index: 2; }
-        .compact-news-card .date { font-family: 'Plus Jakarta Sans', sans-serif; color: #60a5fa; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; display: block; }
-        .compact-news-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: #ffffff; font-size: 2.2rem; line-height: 1.2; margin-bottom: 15px; font-weight: 800; letter-spacing: -1px; }
-        .compact-news-card p { color: #cbd5e1; font-size: 1.2rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); gap: 60px; max-width: 1800px; margin: 0 auto; }
-        .news-card { position: relative; overflow: hidden; border-radius: 50px; padding: 70px; background: rgba(255,255,255,0.02); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; min-height: 550px; transition: transform 0.4s ease; box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
-        .news-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(2, 4, 10, 1) 0%, rgba(2, 4, 10, 0.2) 100%); z-index: 1; transition: opacity 0.3s; }
-        
-        .bg-1 { background-image: url('https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=1000&q=80'); background-size: cover; background-position: center; }
-        .bg-2 { background-image: url('https://images.unsplash.com/photo-1640161704729-cbe966a08476?auto=format&fit=crop&w=1000&q=80'); background-size: cover; background-position: center; }
-        .bg-3 { background-image: url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1000&q=80'); background-size: cover; background-position: center; }
-        .bg-4 { background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80'); background-size: cover; background-position: center; }
-        .bg-5 { background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80'); background-size: cover; background-position: center; }
-        .bg-6 { background-image: url('https://images.unsplash.com/photo-1586528116311-ad8ed7c508f0?auto=format&fit=crop&w=1000&q=80'); background-size: cover; background-position: center; }
-
-        .news-card:hover { transform: scale(1.02) translateY(-15px); }
-        .news-card .content { position: relative; z-index: 2; }
-        .news-card .date { font-family: 'Plus Jakarta Sans', sans-serif; color: #60a5fa; font-size: 1.2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 25px; display: block; }
-        .news-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: #ffffff; font-size: 3rem; line-height: 1.2; margin-bottom: 30px; font-weight: 800; letter-spacing: -1px; }
-        .news-card p { color: #cbd5e1; font-size: 1.4rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-
-        .article-container { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
-        .featured-image { width: 100%; height: 650px; object-fit: cover; border-radius: 50px; margin-bottom: 70px; box-shadow: 0 40px 80px rgba(0,0,0,0.6); }
-        article h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.5rem; color: #ffffff; margin-bottom: 30px; line-height: 1.05; letter-spacing: -3px; font-weight: 800; }
-        article .meta { font-family: 'Plus Jakarta Sans', sans-serif; color: #3b82f6; font-size: 1.3rem; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 80px; }
-        article p { font-size: 1.6rem; color: #cbd5e1; margin-bottom: 45px; font-weight: 400; line-height: 1.9; }
-        article h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 4rem; color: #ffffff; margin: 120px 0 50px 0; letter-spacing: -1.5px; font-weight: 800; }
-        article h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.5rem; color: #f8fafc; margin: 80px 0 30px 0; font-weight: 700; letter-spacing: -0.5px;}
-        
-        .insight-callout { background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%); padding: 70px; border-radius: 40px; margin: 100px 0; font-size: 1.8rem; color: #ffffff; font-weight: 500; font-style: italic; box-shadow: 0 30px 60px rgba(0,0,0,0.4); border-left: 6px solid #3b82f6; }
-        article ul { margin: 40px 0 60px 40px; }
-        article li { font-size: 1.6rem; color: #cbd5e1; margin-bottom: 20px; line-height: 1.8; }
-        article strong { color: #ffffff; font-weight: 600; }
-        .inline-summary-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 30px; padding: 50px; margin: 60px 0; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-
-        .legal-container { max-width: 1000px; margin: 80px auto; background: rgba(255,255,255,0.02); backdrop-filter: blur(20px); border-radius: 60px; padding: 100px; box-shadow: 0 40px 80px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.03); }
-
-        .fancy-form { background: rgba(255,255,255,0.02); backdrop-filter: blur(40px); box-shadow: 0 50px 100px rgba(0,0,0,0.6); padding: 120px; border-radius: 70px; max-width: 1200px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.02); }
-        .input-group { margin-bottom: 50px; text-align: left; }
-        .input-group label { font-family: 'Plus Jakarta Sans', sans-serif; display: block; margin-bottom: 25px; color: #94a3b8; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; }
-        .fancy-form input, .fancy-form select, .fancy-form textarea { width: 100%; padding: 35px; background: rgba(0,0,0,0.5); border: none; border-radius: 30px; color: white; font-size: 1.5rem; font-family: 'Inter', sans-serif; transition: all 0.3s; box-shadow: inset 0 2px 20px rgba(0,0,0,0.4); }
-        .fancy-form input:focus, .fancy-form select:focus, .fancy-form textarea:focus { outline: none; background: rgba(0,0,0,0.7); box-shadow: inset 0 2px 20px rgba(0,0,0,0.6), 0 0 50px rgba(59, 130, 246, 0.25); }
-        .fancy-form textarea { min-height: 300px; resize: vertical; }
-        .submit-btn { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); color: white; border: none; padding: 35px 70px; font-size: 1.6rem; font-weight: 800; border-radius: 30px; cursor: pointer; width: 100%; text-transform: uppercase; letter-spacing: 3px; transition: all 0.3s; box-shadow: 0 20px 50px rgba(59, 130, 246, 0.4); }
-        .submit-btn:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(59, 130, 246, 0.6); }
-
-        footer { background: #010204; padding: 150px 5% 60px 5%; margin-top: 150px; position: relative; z-index: 10; box-shadow: 0 -40px 80px rgba(0,0,0,0.6); }
-        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; gap: 80px; max-width: 1800px; margin: 0 auto; margin-bottom: 100px; }
-        .footer-brand h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 3rem; color: white; font-weight: 800; margin-bottom: 30px; display: flex; align-items: center; gap: 20px; letter-spacing: -1px; }
-        .footer-brand img { width: 55px; height: 55px; }
-        .footer-brand p { color: #64748b; font-size: 1.4rem; max-width: 500px; }
-        .footer-links h4 { font-family: 'Plus Jakarta Sans', sans-serif; color: #ffffff; font-size: 1.6rem; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; }
-        .footer-links ul { list-style: none; }
-        .footer-links li { margin-bottom: 25px; }
-        .footer-links a { color: #94a3b8; font-weight: 400; font-size: 1.4rem; transition: color 0.2s; }
-        .footer-links a:hover { color: #3b82f6; }
-        .footer-contact p { color: #94a3b8; font-size: 1.4rem; margin-bottom: 20px; display: flex; flex-direction: column; }
-        .footer-contact span { color: #ffffff; font-weight: 600; font-size: 1.5rem; margin-top: 5px; }
-        .footer-bottom { text-align: center; color: #475569; font-size: 1.3rem; padding-top: 60px; box-shadow: 0 -20px 50px rgba(0,0,0,0.3); font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 2px; font-weight: 600; }
-
-        .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1800px; margin: 0 auto; }
-
-        @media(max-width: 1024px) {
-            .grid-3, .grid-2, .footer-grid, .metrics-grid, .pulse-grid, .compact-news-grid { grid-template-columns: 1fr; }
-            .col-span-2 { grid-column: span 1; }
-            .hero h1 { font-size: 6rem; }
-            .calc-results { flex-direction: column; gap: 40px; }
-            .legal-container { padding: 40px; }
-        }
-    </style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cryptisio | Premium Digital Asset Strategy</title><meta name="description" content="Actionable intelligence for modern business. Integrate blockchain into your operations, treasury, and international payroll."><link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1490/1490847.png" type="image/png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+html{font-size:12px;} *{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,#02040a 0%,#0a0f1d 30%,#050714 70%,#02040a 100%);color:#f8fafc;line-height:1.8;overflow-x:hidden;}
+a{color:#3b82f6;text-decoration:none;font-weight:600;transition:all 0.3s ease;cursor:pointer;} a:hover{color:#60a5fa;text-shadow:0 0 15px rgba(96,165,250,0.4);}
+nav{background:rgba(2,4,10,0.7);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:25px 5%;display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;width:100%;z-index:1000;box-shadow:0 15px 50px rgba(0,0,0,0.5);}
+.logo{display:flex;align-items:center;gap:12px;font-size:2rem;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;color:#ffffff;cursor:pointer;letter-spacing:-1px;}
+.logo img{width:42px;height:42px;filter:drop-shadow(0 0 15px rgba(59,130,246,0.8));}
+.nav-links{display:flex;gap:50px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;} .nav-links a{color:#cbd5e1;text-transform:uppercase;letter-spacing:2px;font-size:1.1rem;} .nav-links a:hover{color:#ffffff;}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;text-align:center;padding:0 5%;}
+.crypto-anim{position:absolute;font-weight:800;color:rgba(255,255,255,0.08);text-shadow:0 0 40px rgba(255,255,255,0.15);animation:float 12s ease-in-out infinite;z-index:1;user-select:none;font-family:sans-serif;}
+.c1{top:12%;left:8%;font-size:14rem;animation-delay:0s;color:rgba(59,130,246,0.08);} .c2{top:15%;right:8%;font-size:12rem;animation-delay:2s;} .c3{top:45%;left:4%;font-size:10rem;animation-delay:4s;} .c4{top:50%;right:5%;font-size:16rem;animation-delay:1s;color:rgba(139,92,246,0.08);} .c5{bottom:12%;left:12%;font-size:13rem;animation-delay:3s;} .c6{bottom:18%;right:12%;font-size:11rem;animation-delay:5s;} .c7{top:8%;left:50%;margin-left:-5rem;font-size:8rem;animation-delay:1.5s;color:rgba(255,215,0,0.05);} .c8{bottom:10%;left:50%;margin-left:-7rem;font-size:14rem;animation-delay:2.5s;}
+@keyframes float{0%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-40px) rotate(8deg);} 100%{transform:translateY(0) rotate(0deg);}}
+.glow-orb{position:absolute;border-radius:50%;filter:blur(160px);z-index:0;opacity:0.5;} .orb-1{top:-10%;left:-10%;width:60vw;height:60vw;background:rgba(37,99,235,0.25);} .orb-2{bottom:-10%;right:-10%;width:70vw;height:70vw;background:rgba(124,58,237,0.2);} .orb-3{top:40%;left:30%;width:50vw;height:50vw;background:rgba(14,165,233,0.15);}
+.hero-content{position:relative;z-index:10;max-width:1500px;} .badge{display:inline-block;background:rgba(59,130,246,0.15);box-shadow:0 0 30px rgba(59,130,246,0.2);color:#60a5fa;padding:14px 28px;border-radius:50px;font-size:1.2rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;margin-bottom:40px;letter-spacing:2px;text-transform:uppercase;}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:8.5rem;font-weight:800;margin-bottom:40px;line-height:1.05;letter-spacing:-3px;color:#ffffff;text-shadow:0 30px 60px rgba(0,0,0,0.6);} .hero p{font-size:2rem;color:#94a3b8;font-weight:400;max-width:1100px;margin:0 auto;line-height:1.8;}
+.page{display:none;opacity:0;transition:opacity 0.4s ease;padding-top:140px;padding-bottom:140px;} .page.active{display:block;opacity:1;animation:slideUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards;}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0;} to{transform:translateY(0);opacity:1;}}
+.section{padding:120px 5%;position:relative;z-index:5;} .section-header{text-align:center;max-width:1200px;margin:0 auto 100px auto;} .section-header h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:5rem;font-weight:800;letter-spacing:-2px;margin-bottom:30px;line-height:1.1;color:#ffffff;} .section-header p{font-size:1.6rem;color:#94a3b8;line-height:1.7;}
+.reveal{opacity:0;transform:translateY(60px);transition:all 0.9s cubic-bezier(0.16,1,0.3,1);} .reveal.active{opacity:1;transform:translateY(0);} .reveal-delay-1{transition-delay:0.15s;} .reveal-delay-2{transition-delay:0.3s;}
+.glass-card{background:rgba(255,255,255,0.02);box-shadow:0 30px 70px rgba(0,0,0,0.4);padding:70px;border-radius:50px;backdrop-filter:blur(16px);transition:transform 0.4s ease,background 0.4s ease;display:flex;flex-direction:column;justify-content:center;} .glass-card:hover{transform:translateY(-15px);background:rgba(255,255,255,0.04);}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;max-width:1800px;margin:0 auto;} .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:50px;max-width:1800px;margin:0 auto;} .col-span-2{grid-column:span 2;}
+.metric-title{font-family:'Plus Jakarta Sans',sans-serif;color:#94a3b8;font-size:1.4rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:30px;font-weight:700;text-align:center;} .metric-vs{display:flex;flex-direction:column;align-items:center;gap:20px;} .metric-legacy{color:#ef4444;font-size:1.6rem;font-weight:700;text-decoration:line-through;opacity:0.7;} .metric-web3{color:#10b981;font-family:'Plus Jakarta Sans',sans-serif;font-size:5rem;font-weight:800;letter-spacing:-2px;line-height:1;text-shadow:0 0 20px rgba(16,185,129,0.3);}
+.phase-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:800;color:#3b82f6;text-transform:uppercase;letter-spacing:3px;margin-bottom:30px;display:block;} .glass-card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:3.2rem;color:#ffffff;margin-bottom:30px;font-weight:800;letter-spacing:-1px;line-height:1.1;} .glass-card p{color:#94a3b8;font-size:1.5rem;line-height:1.8;margin-bottom:25px;}
+.calc-container{background:linear-gradient(135deg,rgba(37,99,235,0.1) 0%,rgba(124,58,237,0.1) 100%);border-radius:60px;padding:100px;max-width:1600px;margin:0 auto;box-shadow:0 40px 80px rgba(0,0,0,0.5);text-align:center;} .calc-container input[type=range]{width:100%;max-width:800px;margin:50px 0;-webkit-appearance:none;background:rgba(255,255,255,0.1);height:12px;border-radius:10px;outline:none;} .calc-container input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:40px;height:40px;border-radius:50%;background:#3b82f6;cursor:pointer;box-shadow:0 0 20px rgba(59,130,246,0.8);} .calc-results{display:flex;justify-content:center;gap:80px;margin-top:50px;} .calc-stat{display:flex;flex-direction:column;} .calc-stat span{font-size:1.5rem;color:#94a3b8;margin-bottom:10px;font-family:'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:2px;font-weight:700;} .calc-stat strong{font-size:4.5rem;color:white;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-1px;} .calc-stat.savings strong{color:#10b981;text-shadow:0 0 30px rgba(16,185,129,0.4);}
+.pulse-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;max-width:1800px;margin:0 auto;} .pulse-card{background:rgba(255,255,255,0.01);padding:50px 40px;border-radius:40px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.05);} .pulse-card h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;color:#64748b;text-transform:uppercase;letter-spacing:2px;margin-bottom:20px;font-weight:700;} .pulse-card .data{font-size:3.5rem;font-weight:800;color:white;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-1px;} .pulse-card .trend{color:#10b981;font-size:1.2rem;margin-top:10px;font-weight:600;}
+.service-icon{font-size:4rem;margin-bottom:30px;}
+.faq-container{max-width:1200px;margin:0 auto;} .faq-item{background:rgba(255,255,255,0.02);margin-bottom:25px;border-radius:25px;box-shadow:0 10px 40px rgba(0,0,0,0.3);overflow:hidden;transition:background 0.3s;border:1px solid rgba(255,255,255,0.02);} .faq-item:hover{background:rgba(255,255,255,0.04);} .faq-question{padding:35px 40px;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.8rem;font-weight:700;color:#ffffff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;letter-spacing:-0.5px;} .faq-question::after{content:'▼';font-size:1.4rem;color:#3b82f6;transition:transform 0.4s ease;} .faq-item.active .faq-question::after{transform:rotate(180deg);color:#60a5fa;} .faq-answer{max-height:0;padding:0 40px;color:#94a3b8;font-size:1.4rem;transition:max-height 0.5s ease,padding 0.5s ease;opacity:0;} .faq-item.active .faq-answer{max-height:800px;padding:0 40px 40px 40px;opacity:1;}
+.compact-news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:40px;max-width:1600px;margin:0 auto;} .compact-news-card{position:relative;overflow:hidden;border-radius:35px;padding:40px;background:rgba(255,255,255,0.02);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;transition:transform 0.4s ease;box-shadow:0 20px 40px rgba(0,0,0,0.4);} .compact-news-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,rgba(2,4,10,1) 0%,rgba(2,4,10,0.3) 100%);z-index:1;transition:opacity 0.3s;} .compact-news-card:hover{transform:scale(1.02) translateY(-10px);} .compact-news-card .content{position:relative;z-index:2;} .compact-news-card .date{font-family:'Plus Jakarta Sans',sans-serif;color:#60a5fa;font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:15px;display:block;} .compact-news-card h3{font-family:'Plus Jakarta Sans',sans-serif;color:#ffffff;font-size:2.2rem;line-height:1.2;margin-bottom:15px;font-weight:800;letter-spacing:-1px;} .compact-news-card p{color:#cbd5e1;font-size:1.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:60px;max-width:1800px;margin:0 auto;} .news-card{position:relative;overflow:hidden;border-radius:50px;padding:70px;background:rgba(255,255,255,0.02);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;min-height:550px;transition:transform 0.4s ease;box-shadow:0 30px 60px rgba(0,0,0,0.4);} .news-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,rgba(2,4,10,1) 0%,rgba(2,4,10,0.2) 100%);z-index:1;transition:opacity 0.3s;} 
+.bg-1{background-image:url('https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-2{background-image:url('https://images.unsplash.com/photo-1640161704729-cbe966a08476?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-3{background-image:url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-4{background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-5{background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;}
+.news-card:hover{transform:scale(1.02) translateY(-15px);} .news-card .content{position:relative;z-index:2;} .news-card .date{font-family:'Plus Jakarta Sans',sans-serif;color:#60a5fa;font-size:1.2rem;font-weight:800;text-transform:uppercase;letter-spacing:3px;margin-bottom:25px;display:block;} .news-card h3{font-family:'Plus Jakarta Sans',sans-serif;color:#ffffff;font-size:3rem;line-height:1.2;margin-bottom:30px;font-weight:800;letter-spacing:-1px;} .news-card p{color:#cbd5e1;font-size:1.4rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.article-container{max-width:1100px;margin:60px auto;padding:0 20px;} .featured-image{width:100%;height:650px;object-fit:cover;border-radius:50px;margin-bottom:70px;box-shadow:0 40px 80px rgba(0,0,0,0.6);} article h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:6.5rem;color:#ffffff;margin-bottom:30px;line-height:1.05;letter-spacing:-3px;font-weight:800;} article .meta{font-family:'Plus Jakarta Sans',sans-serif;color:#3b82f6;font-size:1.3rem;font-weight:800;text-transform:uppercase;letter-spacing:3px;margin-bottom:80px;} article p{font-size:1.6rem;color:#cbd5e1;margin-bottom:45px;font-weight:400;line-height:1.9;} article h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:4rem;color:#ffffff;margin:120px 0 50px 0;letter-spacing:-1.5px;font-weight:800;} article h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.5rem;color:#f8fafc;margin:80px 0 30px 0;font-weight:700;letter-spacing:-0.5px;} 
+.insight-callout{font-family:'Inter',sans-serif;font-style:normal;line-height:1.8;background:linear-gradient(135deg,rgba(59,130,246,0.1) 0%,rgba(139,92,246,0.1) 100%);padding:70px;border-radius:40px;margin:100px 0;font-size:1.8rem;color:#ffffff;font-weight:500;box-shadow:0 30px 60px rgba(0,0,0,0.4);border-left:6px solid #3b82f6;} article ul{margin:40px 0 60px 40px;} article li{font-size:1.6rem;color:#cbd5e1;margin-bottom:20px;line-height:1.8;} article strong{color:#ffffff;font-weight:600;} .inline-summary-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:30px;padding:50px;margin:60px 0;box-shadow:0 20px 40px rgba(0,0,0,0.3);}
+.legal-container{max-width:1000px;margin:80px auto;background:rgba(255,255,255,0.02);backdrop-filter:blur(20px);border-radius:60px;padding:100px;box-shadow:0 40px 80px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.03);}
+.fancy-form{background:rgba(255,255,255,0.02);backdrop-filter:blur(40px);box-shadow:0 50px 100px rgba(0,0,0,0.6);padding:120px;border-radius:70px;max-width:1200px;margin:0 auto;border:1px solid rgba(255,255,255,0.02);} .input-group{margin-bottom:50px;text-align:left;} .input-group label{font-family:'Plus Jakarta Sans',sans-serif;display:block;margin-bottom:25px;color:#94a3b8;font-size:1.3rem;text-transform:uppercase;letter-spacing:2px;font-weight:800;} .fancy-form input,.fancy-form select,.fancy-form textarea{width:100%;padding:35px;background:rgba(0,0,0,0.5);border:none;border-radius:30px;color:white;font-size:1.5rem;font-family:'Inter',sans-serif;transition:all 0.3s;box-shadow:inset 0 2px 20px rgba(0,0,0,0.4);} .fancy-form input:focus,.fancy-form select:focus,.fancy-form textarea:focus{outline:none;background:rgba(0,0,0,0.7);box-shadow:inset 0 2px 20px rgba(0,0,0,0.6),0 0 50px rgba(59,130,246,0.25);} .fancy-form textarea{min-height:300px;resize:vertical;} .submit-btn{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 100%);color:white;border:none;padding:35px 70px;font-size:1.6rem;font-weight:800;border-radius:30px;cursor:pointer;width:100%;text-transform:uppercase;letter-spacing:3px;transition:all 0.3s;box-shadow:0 20px 50px rgba(59,130,246,0.4);} .submit-btn:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(59,130,246,0.6);}
+footer{background:#010204;padding:150px 5% 60px 5%;margin-top:150px;position:relative;z-index:10;box-shadow:0 -40px 80px rgba(0,0,0,0.6);} .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.5fr 1.5fr;gap:80px;max-width:1800px;margin:0 auto;margin-bottom:100px;} .footer-brand h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:3rem;color:white;font-weight:800;margin-bottom:30px;display:flex;align-items:center;gap:20px;letter-spacing:-1px;} .footer-brand img{width:55px;height:55px;} .footer-brand p{color:#64748b;font-size:1.4rem;max-width:500px;} .footer-links h4{font-family:'Plus Jakarta Sans',sans-serif;color:#ffffff;font-size:1.6rem;margin-bottom:40px;text-transform:uppercase;letter-spacing:2px;font-weight:800;} .footer-links ul{list-style:none;} .footer-links li{margin-bottom:25px;} .footer-links a{color:#94a3b8;font-weight:400;font-size:1.4rem;transition:color 0.2s;} .footer-links a:hover{color:#3b82f6;} .footer-contact p{color:#94a3b8;font-size:1.4rem;margin-bottom:20px;display:flex;flex-direction:column;} .footer-contact span{color:#ffffff;font-weight:600;font-size:1.5rem;margin-top:5px;} .footer-bottom{text-align:center;color:#475569;font-size:1.3rem;padding-top:60px;box-shadow:0 -20px 50px rgba(0,0,0,0.3);font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:2px;font-weight:600;}
+@media(max-width:1024px){.grid-3,.grid-2,.footer-grid,.metrics-grid,.pulse-grid,.compact-news-grid{grid-template-columns:1fr;} .col-span-2,.col-span-3{grid-column:span 1;} .hero h1{font-size:6rem;} .calc-results{flex-direction:column;gap:40px;} .legal-container{padding:40px;}}
+</style>
 </head>
 <body>
 
     <nav>
-        <div class="logo" onclick="navigate('home')">
-            <img src="https://cdn-icons-png.flaticon.com/512/1490/1490847.png" alt="Cryptisio">
-            Cryptisio
-        </div>
+        <div class="logo" onclick="navigate('home')"><img src="https://cdn-icons-png.flaticon.com/512/1490/1490847.png" alt="Cryptisio">Cryptisio</div>
         <div class="nav-links">
             <a onclick="navigate('home')">Home</a>
-            <a onclick="navigate('about')">About</a>
-            <a onclick="navigate('blog')">Blog</a>
-            <a onclick="navigate('contact')">Contact</a>
+            <a onclick="navigate('about-us')">About</a>
+            <a onclick="navigate('intelligence-archive')">Blog</a>
+            <a onclick="navigate('contact-us')">Contact</a>
         </div>
     </nav>
 
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <div class="glow-orb orb-3"></div>
-    <div class="crypto-anim c1">₿</div>
-    <div class="crypto-anim c2">Ξ</div>
-    <div class="crypto-anim c3">₮</div>
-    <div class="crypto-anim c4">◉</div>
-    <div class="crypto-anim c5">✦</div>
-    <div class="crypto-anim c6">₿</div>
-    <div class="crypto-anim c7">Ξ</div>
-    <div class="crypto-anim c8">₮</div>
+    <div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div><div class="glow-orb orb-3"></div>
+    <div class="crypto-anim c1">₿</div><div class="crypto-anim c2">Ξ</div><div class="crypto-anim c3">₮</div><div class="crypto-anim c4">◉</div><div class="crypto-anim c5">✦</div><div class="crypto-anim c6">₿</div><div class="crypto-anim c7">Ξ</div><div class="crypto-anim c8">₮</div>
 
-    <!-- HOME PAGE -->
     <div id="home" class="page active">
-        
         <div class="hero">
             <div class="hero-content reveal">
                 <div class="badge">Enterprise Decentralization</div>
@@ -231,524 +65,330 @@
 
         <div class="section">
             <div class="pulse-grid">
-                <div class="pulse-card reveal">
-                    <h4>Global Crypto Market Cap</h4>
-                    <div class="data">$2.4T</div>
-                    <div class="trend">▲ Stable</div>
-                </div>
-                <div class="pulse-card reveal reveal-delay-1">
-                    <h4>Avg L2 Settlement Time</h4>
-                    <div class="data">3 Secs</div>
-                    <div class="trend">▲ Optimal</div>
-                </div>
-                <div class="pulse-card reveal reveal-delay-2">
-                    <h4>Stablecoin Circulation</h4>
-                    <div class="data">$160B+</div>
-                    <div class="trend">▲ Expanding</div>
-                </div>
-                <div class="pulse-card reveal reveal-delay-2">
-                    <h4>DeFi TVL</h4>
-                    <div class="data">$95B</div>
-                    <div class="trend">▲ High Liquidity</div>
-                </div>
+                <div class="pulse-card reveal"><h4>Global Crypto Market Cap</h4><div class="data">$2.4T</div><div class="trend">▲ Stable</div></div>
+                <div class="pulse-card reveal reveal-delay-1"><h4>Avg L2 Settlement Time</h4><div class="data">3 Secs</div><div class="trend">▲ Optimal</div></div>
+                <div class="pulse-card reveal reveal-delay-2"><h4>Stablecoin Circulation</h4><div class="data">$160B+</div><div class="trend">▲ Expanding</div></div>
+                <div class="pulse-card reveal reveal-delay-2"><h4>DeFi TVL</h4><div class="data">$95B</div><div class="trend">▲ High Liquidity</div></div>
             </div>
         </div>
 
         <div class="section">
-            <div class="section-header reveal">
-                <h2>The Cost of Inaction</h2>
-                <p>The math heavily favors decentralization. Comparing legacy banking rails to modern Web3 enterprise infrastructure.</p>
-            </div>
+            <div class="section-header reveal"><h2>The Cost of Inaction</h2><p>The math heavily favors decentralization. Comparing legacy banking rails to modern Web3 enterprise infrastructure.</p></div>
             <div class="metrics-grid">
-                <div class="glass-card reveal" style="padding: 50px;">
-                    <div class="metric-title">Cross-Border Settlement</div>
-                    <div class="metric-vs">
-                        <span class="metric-legacy">3-5 Days</span>
-                        <span class="metric-web3">4 Secs</span>
-                    </div>
-                </div>
-                <div class="glass-card reveal reveal-delay-1" style="padding: 50px;">
-                    <div class="metric-title">Foreign Exchange Fees</div>
-                    <div class="metric-vs">
-                        <span class="metric-legacy">3.00%</span>
-                        <span class="metric-web3">0.01%</span>
-                    </div>
-                </div>
-                <div class="glass-card reveal reveal-delay-2" style="padding: 50px;">
-                    <div class="metric-title">Corporate Treasury Yield</div>
-                    <div class="metric-vs">
-                        <span class="metric-legacy">3.5% APY</span>
-                        <span class="metric-web3">10%+ APY</span>
-                    </div>
-                </div>
+                <div class="glass-card reveal" style="padding:50px;"><div class="metric-title">Cross-Border Settlement</div><div class="metric-vs"><span class="metric-legacy">3-5 Days</span><span class="metric-web3">4 Secs</span></div></div>
+                <div class="glass-card reveal reveal-delay-1" style="padding:50px;"><div class="metric-title">Foreign Exchange Fees</div><div class="metric-vs"><span class="metric-legacy">3.00%</span><span class="metric-web3">0.01%</span></div></div>
+                <div class="glass-card reveal reveal-delay-2" style="padding:50px;"><div class="metric-title">Corporate Treasury Yield</div><div class="metric-vs"><span class="metric-legacy">3.5% APY</span><span class="metric-web3">10%+ APY</span></div></div>
             </div>
         </div>
 
         <div class="section">
-            <div class="section-header reveal">
-                <h2>The Operational Savings Calculator</h2>
-                <p>Calculate your immediate capital efficiency by migrating B2B vendor payments to stablecoin rails.</p>
-            </div>
+            <div class="section-header reveal"><h2>The Operational Savings Calculator</h2><p>Calculate your immediate capital efficiency by migrating B2B vendor payments to stablecoin rails.</p></div>
             <div class="calc-container reveal">
-                <p style="font-size: 1.8rem; color: #cbd5e1; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;">Monthly International Vendor Volume: <strong id="vol-display" style="color: white; font-size: 2.2rem;">$100,000</strong></p>
+                <p style="font-size:1.8rem;color:#cbd5e1;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">Monthly International Vendor Volume: <strong id="vol-display" style="color:white;font-size:2.2rem;">$100,000</strong></p>
                 <input type="range" id="volume-slider" min="10000" max="1000000" step="10000" value="100000" oninput="updateCalc()">
                 <div class="calc-results">
-                    <div class="calc-stat">
-                        <span>Legacy Bank Fees (3%)</span>
-                        <strong id="legacy-fee">$3,000</strong>
-                    </div>
-                    <div class="calc-stat">
-                        <span>Web3 Network Fees</span>
-                        <strong id="web3-fee">$0.05</strong>
-                    </div>
-                    <div class="calc-stat savings">
-                        <span>Annual Capital Saved</span>
-                        <strong id="annual-savings">$35,999</strong>
-                    </div>
+                    <div class="calc-stat"><span>Legacy Bank Fees (3%)</span><strong id="legacy-fee">$3,000</strong></div>
+                    <div class="calc-stat"><span>Web3 Network Fees</span><strong id="web3-fee">$0.05</strong></div>
+                    <div class="calc-stat savings"><span>Annual Capital Saved</span><strong id="annual-savings">$35,999</strong></div>
                 </div>
+            </div>
+            <script>
+                function updateCalc(){
+                    let vol = document.getElementById('volume-slider').value;
+                    document.getElementById('vol-display').innerText = "$" + Number(vol).toLocaleString();
+                    let legacy = vol * 0.03; let web3 = 0.05; let savings = (legacy - web3) * 12;
+                    document.getElementById('legacy-fee').innerText = "$" + legacy.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0});
+                    document.getElementById('annual-savings').innerText = "$" + savings.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0});
+                }
+            </script>
+        </div>
+
+        <div class="section">
+            <div class="section-header reveal"><h2>Immutable Corporate Governance</h2><p>The blockchain is the ultimate accounting ledger. Real-time auditability is here.</p></div>
+            <div class="glass-card reveal" style="max-width:1400px;margin:0 auto;text-align:left;">
+                <h3 style="font-size:3.5rem;margin-bottom:30px;color:#60a5fa;">The End of Forensic Accounting</h3>
+                <p style="font-size:1.6rem;color:#cbd5e1;margin-bottom:30px;">Traditional corporate accounting relies on reconciling isolated databases. Your bank's ledger, your vendor's ledger, and your internal ERP system must constantly be synced, verified, and audited by third parties to prevent fraud and errors. This creates a massive administrative overhead and leaves room for systemic discrepancies.</p>
+                <p style="font-size:1.6rem;color:#cbd5e1;margin-bottom:30px;">Blockchain infrastructure fundamentally shifts this paradigm. By operating on a shared, immutable public ledger, the transaction <em>is</em> the settlement <em>and</em> the receipt. When a corporate treasury executes a stablecoin payment, the cryptographic hash serves as indisputable proof of the exact time, amount, and counterparty involved. It cannot be altered retroactively.</p>
+                <p style="font-size:1.6rem;color:#cbd5e1;">Modern enterprise sub-ledger software simply reads this on-chain data and ports it directly into standard accounting suites like NetSuite or QuickBooks. The result is real-time, mathematically verifiable corporate governance that drastically reduces the cost and complexity of quarterly audits and ensures perfect regulatory compliance.</p>
             </div>
         </div>
 
         <div class="section">
-            <div class="section-header reveal">
-                <h2>Advisory & Implementation</h2>
-                <p>We don't just provide intelligence; we engineer the transition for mid-market and enterprise clients.</p>
-            </div>
+            <div class="section-header reveal"><h2>Advisory & Implementation</h2><p>We don't just provide intelligence; we engineer the transition for mid-market and enterprise clients.</p></div>
             <div class="grid-3">
-                <div class="glass-card reveal" style="text-align: center;">
-                    <div class="service-icon">♟️</div>
-                    <h3>Treasury Strategy</h3>
-                    <p>Custom frameworks for allocating corporate reserves into digital assets and yield-generating DeFi protocols safely.</p>
-                </div>
-                <div class="glass-card reveal reveal-delay-1" style="text-align: center;">
-                    <div class="service-icon">⚙️</div>
-                    <h3>API Integration</h3>
-                    <p>Technical oversight for merging your existing checkout flows and payroll software with stablecoin settlement rails.</p>
-                </div>
-                <div class="glass-card reveal reveal-delay-2" style="text-align: center;">
-                    <div class="service-icon">🧾</div>
-                    <h3>Audit & Compliance</h3>
-                    <p>Deploying sub-ledger software to ensure every on-chain transaction is flawlessly categorized for your accounting firm.</p>
-                </div>
-                <div class="glass-card reveal" style="text-align: center;">
-                    <div class="service-icon">🪙</div>
-                    <h3>Tokenomics Consulting</h3>
-                    <p>Architecting sustainable supply schedules and utility models for enterprises looking to launch their own branded utility tokens.</p>
-                </div>
-                <div class="glass-card reveal reveal-delay-1" style="text-align: center;">
-                    <div class="service-icon">🔐</div>
-                    <h3>Institutional Security</h3>
-                    <p>Implementing Multi-Party Computation (MPC) wallet architecture to ensure board-level cryptographic control of corporate assets.</p>
-                </div>
-                <div class="glass-card reveal reveal-delay-2" style="text-align: center;">
-                    <div class="service-icon">🏛️</div>
-                    <h3>Regulatory Liaison</h3>
-                    <p>Navigating the complex global web of digital asset classifications, ensuring your corporate structure complies with localized SEC and MiCA frameworks.</p>
-                </div>
+                <div class="glass-card reveal" style="text-align:center;"><div class="service-icon">♟️</div><h3>Treasury Strategy</h3><p>Custom frameworks for allocating corporate reserves into digital assets and yield-generating DeFi protocols safely.</p></div>
+                <div class="glass-card reveal reveal-delay-1" style="text-align:center;"><div class="service-icon">⚙️</div><h3>API Integration</h3><p>Technical oversight for merging your existing checkout flows and payroll software with stablecoin settlement rails.</p></div>
+                <div class="glass-card reveal reveal-delay-2" style="text-align:center;"><div class="service-icon">🧾</div><h3>Audit & Compliance</h3><p>Deploying sub-ledger software to ensure every on-chain transaction is flawlessly categorized for your accounting firm.</p></div>
+                <div class="glass-card reveal" style="text-align:center;"><div class="service-icon">🪙</div><h3>Tokenomics Consulting</h3><p>Architecting sustainable supply schedules and utility models for enterprises looking to launch their own branded utility tokens.</p></div>
+                <div class="glass-card reveal reveal-delay-1" style="text-align:center;"><div class="service-icon">🔐</div><h3>Institutional Security</h3><p>Implementing Multi-Party Computation (MPC) wallet architecture to ensure board-level cryptographic control of corporate assets.</p></div>
+                <div class="glass-card reveal reveal-delay-2" style="text-align:center;"><div class="service-icon">🏛️</div><h3>Regulatory Liaison</h3><p>Navigating the complex global web of digital asset classifications, ensuring your corporate structure complies with localized SEC and MiCA frameworks.</p></div>
             </div>
         </div>
 
         <div class="section">
-            <div class="section-header reveal">
-                <h2>The Executive FAQ</h2>
-                <p>Direct answers to the board's most pressing concerns regarding digital assets.</p>
-            </div>
+            <div class="section-header reveal"><h2>The Executive FAQ</h2><p>Direct answers to the board's most pressing concerns regarding digital assets.</p></div>
             <div class="faq-container">
-                <div class="faq-item reveal" onclick="toggleFaq(this)">
-                    <div class="faq-question">1. Is holding cryptocurrency legal for our corporation?</div>
-                    <div class="faq-answer"><p>Yes. Major jurisdictions, including the US (FASB), have established clear accounting frameworks. Digital assets are treated as intangible assets and are fully legal to hold on a corporate balance sheet.</p></div>
-                </div>
-                <div class="faq-item reveal" onclick="toggleFaq(this)">
-                    <div class="faq-question">2. How do we handle the price volatility?</div>
-                    <div class="faq-answer"><p>You do not have to expose your core business to volatility. You can accept crypto payments and use APIs (like Coinbase Commerce) to instantly convert it to fiat upon receipt. For treasuries, automated AI tools and stablecoins manage risk parameters.</p></div>
-                </div>
-                <div class="faq-item reveal" onclick="toggleFaq(this)">
-                    <div class="faq-question">3. What happens if an executive loses the corporate wallet password?</div>
-                    <div class="faq-answer"><p>Enterprise solutions do not use simple passwords. They utilize Multi-Party Computation (MPC), where cryptographic keys are sharded among multiple executives. No single person can lose or steal the funds, and robust recovery protocols exist.</p></div>
-                </div>
-                <div class="faq-item reveal" onclick="toggleFaq(this)">
-                    <div class="faq-question">4. Which stablecoin should our business use for payments?</div>
-                    <div class="faq-answer"><p>For corporate use, we heavily recommend USDC (USD Coin), issued by Circle. It is fully backed by cash and short-term US Treasuries, audited monthly by major accounting firms, and offers deep liquidity across all major global exchanges.</p></div>
-                </div>
-                <div class="faq-item reveal" onclick="toggleFaq(this)">
-                    <div class="faq-question">5. Do we need to hire blockchain developers to accept crypto?</div>
-                    <div class="faq-answer"><p>No. Payment processors like ChainPayments provide simple, plug-and-play APIs that your existing web development team can integrate quickly. It is functionally identical to integrating Stripe or PayPal into your checkout flow.</p></div>
-                </div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">1. Is holding cryptocurrency legal for our corporation?</div><div class="faq-answer"><p>Yes. Major jurisdictions, including the US (FASB), have established clear accounting frameworks. Digital assets are treated as intangible assets and are fully legal to hold on a corporate balance sheet.</p></div></div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">2. How do we handle the price volatility?</div><div class="faq-answer"><p>You do not have to expose your core business to volatility. You can accept crypto payments and use APIs (like Coinbase Commerce) to instantly convert it to fiat upon receipt. For treasuries, automated AI tools and stablecoins manage risk parameters.</p></div></div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">3. What happens if an executive loses the corporate wallet password?</div><div class="faq-answer"><p>Enterprise solutions do not use simple passwords. They utilize Multi-Party Computation (MPC), where cryptographic keys are sharded among multiple executives. No single person can lose or steal the funds, and robust recovery protocols exist.</p></div></div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">4. How do we pay taxes on thousands of micro-transactions?</div><div class="faq-answer"><p>Through enterprise sub-ledger software. These platforms connect directly to your corporate wallets, read the blockchain's immutable ledger, and sync perfectly mapped tax data (FIFO, specific identification) into your primary ERP system.</p></div></div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">5. Which stablecoin should our business use for payments?</div><div class="faq-answer"><p>For corporate use, we heavily recommend USDC (USD Coin), issued by Circle. It is fully backed by cash and short-term US Treasuries, audited monthly by major accounting firms, and offers deep liquidity across all major global exchanges.</p></div></div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">6. How fast do Layer-2 settlements actually take?</div><div class="faq-answer"><p>Transactions on modern Layer-2 networks (like Arbitrum, Base, or Optimism) typically achieve cryptographic finality in under 5 seconds. Unlike a credit card authorization, once a Layer-2 transaction settles, the funds are irrevocably in your custody.</p></div></div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">7. Can we legally pay international contractors in crypto?</div><div class="faq-answer"><p>In most jurisdictions, yes. As long as you maintain proper KYC/AML records and issue the appropriate tax forms (like a W-8BEN or 1099) declaring the fiat-equivalent value of the stablecoins at the time of transfer, it operates functionally the same as a wire transfer.</p></div></div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">8. What is the difference between self-custody and an exchange?</div><div class="faq-answer"><p>An exchange (like Binance or Kraken) holds the keys to your assets on your behalf, creating counterparty risk. Self-custody means your corporation holds the private cryptographic keys, ensuring absolute control over the funds without relying on a third-party bank.</p></div></div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">9. Do we need to hire blockchain developers to accept crypto?</div><div class="faq-answer"><p>No. Payment processors provide simple, plug-and-play APIs that your existing web development team can integrate in an afternoon. It is functionally identical to integrating Stripe or PayPal into your checkout flow.</p></div></div>
+                <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-question">10. How secure are smart contracts against hacking?</div><div class="faq-answer"><p>While risks exist, enterprise adoption relies exclusively on "blue-chip" smart contracts that have been audited by multiple independent security firms (like CertiK or Trail of Bits) and have successfully secured billions of dollars in liquidity for years without incident.</p></div></div>
             </div>
+            <script>function toggleFaq(element){element.classList.toggle('active');}</script>
         </div>
 
         <div class="section">
-            <div class="section-header reveal">
-                <h2>Recent Posts</h2>
-                <p>Our latest strategic briefs and implementation guides.</p>
-            </div>
+            <div class="section-header reveal"><h2>Recent Posts</h2><p>Our latest strategic briefs and implementation guides.</p></div>
             <div class="compact-news-grid">
-                <div class="compact-news-card bg-1 reveal" onclick="navigate('post1')">
-                    <div class="content">
-                        <span class="date">April 12, 2026</span>
-                        <h3>Crypto Payments Checkout</h3>
-                        <p>Traditional payment gateways are holding your global expansion back. How to integrate crypto.</p>
-                    </div>
+                <div class="compact-news-card bg-5 reveal" onclick="navigate('corporate-crypto-tax')">
+                    <div class="content"><span class="date">Jan 25, 2026</span><h3>Navigating Crypto Tax Liabilities</h3><p>Sub-ledger solutions for precise cost-basis tracking across global enterprise transactions.</p></div>
                 </div>
-                <div class="compact-news-card bg-6 reveal reveal-delay-1" onclick="navigate('post2')">
-                    <div class="content">
-                        <span class="date">April 5, 2026</span>
-                        <h3>Web3 PR Strategy</h3>
-                        <p>Discover how to actually get measurable press coverage in an incredibly noisy crypto ecosystem.</p>
-                    </div>
+                <div class="compact-news-card bg-4 reveal reveal-delay-1" onclick="navigate('stablecoin-payroll')">
+                    <div class="content"><span class="date">March 15, 2026</span><h3>Stablecoin Payroll</h3><p>Managing remote contractors? Stablecoins are eliminating wire transfer delays completely.</p></div>
                 </div>
-                <div class="compact-news-card bg-2 reveal reveal-delay-2" onclick="navigate('post3')">
-                    <div class="content">
-                        <span class="date">March 28, 2026</span>
-                        <h3>AI in Treasury Trading</h3>
-                        <p>How businesses are utilizing AI algorithms to hedge digital assets in their treasuries.</p>
-                    </div>
+                <div class="compact-news-card bg-3 reveal reveal-delay-2" onclick="navigate('crypto-payments-checkout')">
+                    <div class="content"><span class="date">April 12, 2026</span><h3>Crypto Payments Checkout</h3><p>Traditional payment gateways are holding your global expansion back. How to integrate crypto.</p></div>
                 </div>
-                <div class="compact-news-card bg-4 reveal" onclick="navigate('post4')">
-                    <div class="content">
-                        <span class="date">March 15, 2026</span>
-                        <h3>Stablecoin Payroll</h3>
-                        <p>Managing remote contractors? Stablecoins are eliminating wire transfer delays completely.</p>
-                    </div>
+                <div class="compact-news-card bg-2 reveal" onclick="navigate('web3-pr-strategy')">
+                    <div class="content"><span class="date">April 5, 2026</span><h3>Web3 PR Strategy</h3><p>Discover how to actually get measurable press coverage in an incredibly noisy crypto ecosystem.</p></div>
                 </div>
             </div>
-            <div style="text-align: center; margin-top: 80px;">
-                <button class="submit-btn reveal" style="padding: 25px 60px; font-size: 1.4rem; display: inline-block; width: auto;" onclick="navigate('blog')">View Full Intelligence Archive</button>
+            <div style="text-align:center;margin-top:80px;">
+                <button class="submit-btn reveal" style="padding:25px 60px;font-size:1.4rem;display:inline-block;width:auto;" onclick="navigate('intelligence-archive')">View Full Intelligence Archive</button>
             </div>
         </div>
     </div>
 
-    <!-- BLOG PAGE -->
-    <div id="blog" class="page section">
-        <div class="section-header reveal" style="padding-top: 80px;">
-            <h2>Intelligence Archive</h2>
-            <p>Deep-dive playbooks and guides for decentralizing your enterprise.</p>
-        </div>
+    <div id="intelligence-archive" class="page section">
+        <div class="section-header reveal" style="padding-top:80px;"><h2>Intelligence Archive</h2><p>Deep-dive playbooks and guides for decentralizing your enterprise.</p></div>
         <div class="news-grid">
-            <div class="news-card bg-3 reveal" onclick="navigate('post1')">
-                <div class="content">
-                    <span class="date">April 12, 2026</span>
-                    <h3>Stop Losing International Sales: The Mechanics of Crypto Payments</h3>
-                    <p>Traditional payment gateways are holding your global expansion back. Here is how to seamlessly integrate crypto checkouts.</p>
-                </div>
+            <div class="news-card bg-3 reveal" onclick="navigate('crypto-payments-checkout')">
+                <div class="content"><span class="date">April 12, 2026</span><h3>Stop Losing International Sales</h3><p>Traditional payment gateways are holding your global expansion back. Here is how to seamlessly integrate crypto checkouts.</p></div>
             </div>
-            <div class="news-card bg-6 reveal reveal-delay-1" onclick="navigate('post2')">
-                <div class="content">
-                    <span class="date">April 5, 2026</span>
-                    <h3>Cutting Through Web3 Noise: Effective Crypto PR Strategy</h3>
-                    <p>Launching a token or Web3 feature? Discover how to actually get measurable press coverage in an incredibly noisy ecosystem.</p>
-                </div>
+            <div class="news-card bg-2 reveal reveal-delay-1" onclick="navigate('web3-pr-strategy')">
+                <div class="content"><span class="date">April 5, 2026</span><h3>Cutting Through Web3 Noise</h3><p>Launching a token or Web3 feature? Discover how to actually get measurable press coverage in an incredibly noisy ecosystem.</p></div>
             </div>
-            <div class="news-card bg-2 reveal reveal-delay-2" onclick="navigate('post3')">
-                <div class="content">
-                    <span class="date">March 28, 2026</span>
-                    <h3>Automating the Hustle: AI in Crypto Trading for Corporate Treasuries</h3>
-                    <p>Explore how businesses are utilizing AI algorithms to hedge digital assets in their treasuries.</p>
-                </div>
+            <div class="news-card bg-1 reveal reveal-delay-2" onclick="navigate('ai-treasury-trading')">
+                <div class="content"><span class="date">March 28, 2026</span><h3>Automating the Hustle: AI in Treasury</h3><p>Explore how businesses are utilizing AI algorithms to hedge digital assets in their corporate treasuries.</p></div>
             </div>
-            <div class="news-card bg-4 reveal" onclick="navigate('post4')">
-                <div class="content">
-                    <span class="date">March 15, 2026</span>
-                    <h3>The Stablecoin Payroll Revolution</h3>
-                    <p>Managing remote contractors? Stablecoins are eliminating wire transfer delays and currency conversion friction completely.</p>
-                </div>
+            <div class="news-card bg-4 reveal" onclick="navigate('stablecoin-payroll')">
+                <div class="content"><span class="date">March 15, 2026</span><h3>The Stablecoin Payroll Revolution</h3><p>Managing remote contractors? Stablecoins are eliminating wire transfer delays and currency conversion friction completely.</p></div>
             </div>
-            <div class="news-card bg-5 reveal reveal-delay-1" onclick="navigate('post5')">
-                <div class="content">
-                    <span class="date">March 2, 2026</span>
-                    <h3>Navigating Corporate Crypto Tax Liabilities</h3>
-                    <p>Holding digital assets on your balance sheet requires strict accounting protocols. A primer on tracking enterprise B2B transactions.</p>
-                </div>
+            <div class="news-card bg-5 reveal reveal-delay-1" onclick="navigate('corporate-crypto-tax')">
+                <div class="content"><span class="date">March 2, 2026</span><h3>Navigating Corporate Crypto Tax</h3><p>Holding digital assets on your balance sheet requires strict accounting protocols. A primer on tracking enterprise B2B transactions.</p></div>
             </div>
         </div>
     </div>
 
-    <!-- ABOUT PAGE -->
-    <div id="about" class="page section">
+    <div id="about-us" class="page section">
         <div class="article-container reveal">
-            <div class="badge" style="margin-bottom: 40px;">Our Ethos</div>
+            <div class="badge" style="margin-bottom:40px;">Our Ethos</div>
             <h1>We Got Tired of Three-Day Wire Transfers.</h1>
             <p>Let's be completely honest: the traditional financial system is broken for modern internet businesses. Cryptisio was born out of profound frustration. We were running software companies, managing global teams, and watching helplessly as banks took 4% of our revenue in FX fees and froze our vendor payments for "routine security checks" that took days to resolve.</p>
-            <div class="insight-callout">
-                We realized that while we were building products at the speed of light, our money was moving at the speed of a 1970s bureaucracy.
-            </div>
+            <div class="insight-callout">We realized that while we were building products at the speed of light, our money was moving at the speed of a 1970s bureaucracy.</div>
             <p>When we fully integrated stablecoins, Bitcoin, and decentralized finance into our corporate operations, everything changed. Our margins improved. Our international contractors were happier. Our treasury outpaced inflation. We realized that cryptocurrency wasn't a casino—it was the greatest operational upgrade in the history of commerce.</p>
-            <h2 style="margin-top: 120px;">The Cryptisio Mandate</h2>
-            <div class="grid-2" style="margin-top: 80px;">
-                <div class="glass-card">
-                    <h3>Radical Efficiency</h3>
-                    <p>We believe businesses shouldn't pay a tax to move their own money. We champion protocols that settle instantly and cost fractions of a penny.</p>
-                </div>
-                <div class="glass-card">
-                    <h3>Action Over Theory</h3>
-                    <p>We don't care about philosophical debates over which blockchain is morally superior. We care about what actually solves business problems today.</p>
-                </div>
+            <h2 style="margin-top:120px;">The Cryptisio Mandate</h2>
+            <div class="grid-2" style="margin-top:80px;">
+                <div class="glass-card"><h3>Radical Efficiency</h3><p>We believe businesses shouldn't pay a tax to move their own money. We champion protocols that settle instantly and cost fractions of a penny.</p></div>
+                <div class="glass-card"><h3>Action Over Theory</h3><p>We don't care about philosophical debates over which blockchain is morally superior. We care about what actually solves business problems today.</p></div>
             </div>
         </div>
     </div>
 
-    <!-- CONTACT PAGE -->
-    <div id="contact" class="page section">
-        <div class="article-container reveal" style="text-align: center; max-width: 1200px;">
+    <div id="contact-us" class="page section">
+        <div class="article-container reveal" style="text-align:center;max-width:1200px;">
             <h1>Let's Build the New Economy.</h1>
-            <p style="margin-bottom: 100px;">We skip the corporate pleasantries here. If you need strategy consulting for your corporate treasury, want to partner with Cryptisio on a technical integration, or have a story our audience needs to hear, we are listening.</p>
+            <p style="margin-bottom:100px;">We skip the corporate pleasantries here. If you need strategy consulting for your corporate treasury, want to partner with Cryptisio on a technical integration, or have a story our audience needs to hear, we are listening.</p>
         </div>
         <div class="fancy-form reveal reveal-delay-1">
             <form onsubmit="event.preventDefault(); alert('Transmission Secured. Our team will review within 24 hours.');">
-                <div class="input-group">
-                    <label for="name">Your Name</label>
-                    <input type="text" id="name" placeholder="Satoshi Nakamoto" required>
-                </div>
-                <div class="input-group">
-                    <label for="email">Work Email</label>
-                    <input type="email" id="email" placeholder="founder@acme.com" required>
-                </div>
-                <div class="input-group">
-                    <label for="message">Your Message (Be Direct)</label>
-                    <textarea id="message" placeholder="We are a SaaS company doing $5M ARR and we want to move 20% of our treasury to stablecoins..." required></textarea>
-                </div>
+                <div class="input-group"><label for="name">Your Name</label><input type="text" id="name" placeholder="Satoshi Nakamoto" required></div>
+                <div class="input-group"><label for="email">Work Email</label><input type="email" id="email" placeholder="founder@acme.com" required></div>
+                <div class="input-group"><label for="message">Your Message (Be Direct)</label><textarea id="message" placeholder="We are a SaaS company doing $5M ARR and we want to move 20% of our treasury to stablecoins..." required></textarea></div>
                 <button type="submit" class="submit-btn">Transmit Securely</button>
             </form>
         </div>
     </div>
 
-    <!-- LEGAL PAGE -->
-    <div id="legal" class="page section">
+    <div id="terms-and-privacy" class="page section">
         <div class="legal-container reveal">
-            <div class="badge" style="margin-bottom: 40px;">Legal Protocol</div>
-            <h1 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 5rem; margin-bottom: 40px;">Terms of Service & Privacy Policy</h1>
-            <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 3rem; margin: 60px 0 30px 0;">Privacy Protocol</h2>
-            <p style="font-size: 1.6rem; color: #cbd5e1; margin-bottom: 25px;">At Cryptisio, we treat your data with the same rigorous security protocols we advocate for corporate treasuries. We collect minimal telemetry data strictly for the functional optimization of this digital application. We do not sell your contact information, email addresses, or corporate inquiry data to third-party data brokers.</p>
-            <div class="insight-callout" style="padding: 40px; margin: 50px 0; font-size: 1.5rem;">
-                Information submitted via our Secure Contact portals is treated as strictly confidential and is never syndicated or shared outside of the Cryptisio advisory team without explicit written consent.
-            </div>
-            <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 3rem; margin: 80px 0 30px 0;">Terms of Service</h2>
-            <p style="font-size: 1.6rem; color: #cbd5e1; margin-bottom: 25px;">The intelligence, playbooks, and strategic frameworks provided on Cryptisio.com are for educational and informational purposes only. The cryptocurrency markets are highly volatile. Cryptisio does not provide personalized financial, legal, or tax advice. Any deployment of capital into decentralized finance (DeFi) protocols, digital assets, or algorithmic trading software carries inherent smart contract and market risk.</p>
-            <p style="font-size: 1.6rem; color: #cbd5e1; margin-bottom: 25px;">By utilizing this site, you acknowledge that you are responsible for conducting independent due diligence before executing any digital asset strategy. Cryptisio assumes no liability for corporate treasury losses incurred through the adoption of Web3 technologies.</p>
+            <div class="badge" style="margin-bottom:40px;">Legal Protocol</div>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:5rem;margin-bottom:40px;">Terms of Service & Privacy Policy</h1>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:3rem;margin:60px 0 30px 0;">Privacy Protocol</h2>
+            <p style="font-size:1.6rem;color:#cbd5e1;margin-bottom:25px;">At Cryptisio, we treat your data with the same rigorous security protocols we advocate for corporate treasuries. We collect minimal telemetry data strictly for the functional optimization of this digital application. We do not sell your contact information, email addresses, or corporate inquiry data to third-party data brokers. If you opt into "The Executive Briefing," your email is secured using industry-standard encryption and utilized solely for the distribution of our intelligence reports.</p>
+            <div class="insight-callout" style="padding:40px;margin:50px 0;font-size:1.5rem;">Information submitted via our Secure Contact portals is treated as strictly confidential and is never syndicated or shared outside of the Cryptisio advisory team without explicit cryptographic or written consent.</div>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:3rem;margin:80px 0 30px 0;">Terms of Service</h2>
+            <p style="font-size:1.6rem;color:#cbd5e1;margin-bottom:25px;">The intelligence, playbooks, and strategic frameworks provided on Cryptisio.com are for educational and informational purposes only. The cryptocurrency markets are highly volatile. Cryptisio does not provide personalized financial, legal, or tax advice. Any deployment of capital into decentralized finance (DeFi) protocols, digital assets, or algorithmic trading software carries inherent smart contract and market risk.</p>
+            <p style="font-size:1.6rem;color:#cbd5e1;margin-bottom:25px;">By utilizing this site, you acknowledge that you are responsible for conducting independent due diligence before executing any digital asset strategy. Cryptisio assumes no liability for corporate treasury losses incurred through the adoption of Web3 technologies.</p>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:2.2rem;margin:60px 0 20px 0;">Third-Party Infrastructure</h3>
+            <p style="font-size:1.6rem;color:#cbd5e1;margin-bottom:25px;">We routinely review and link to third-party enterprise infrastructure (e.g., ChainPayments, CryptoPressRelease, AI41). While we vet these architectures thoroughly, they operate as independent entities. Cryptisio is not responsible for the operational uptime, security, or regulatory compliance of third-party SaaS integrations.</p>
         </div>
     </div>
 
-    <!-- POST 1: Crypto Payments (chainpayments.io + coinbase commerce) -->
-    <div id="post1" class="page section">
+    <div id="crypto-payments-checkout" class="page section">
         <div class="article-container reveal">
             <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1400&q=80" alt="Crypto Payments" class="featured-image">
-            <article>
-                <div class="meta">April 12, 2026 • 12 Min Read</div>
-                <h1>Stop Losing International Sales: The Mechanics of Crypto Payments</h1>
-
-                <p>If you run a digital business today, you have almost certainly hit the invisible wall of international finance. You spend significant budget on highly targeted marketing campaigns, build an exceptional product or direct-to-consumer brand, and successfully attract a global audience. The traffic is there. The intent is there. But the moment a customer from a different continent tries to hand you their money, the archaic friction of legacy banking begins to grind everything to a halt.</p>
-
-                <p>Credit cards get flagged for fraud by overzealous banking algorithms. Foreign transaction fees eat into your operating margins. Wire transfers, if you conduct B2B sales, take three to five business days to clear, holding up supply chain deliveries, SaaS seat allocations, and service activations. The legacy financial system was built for the 1970s, operating on a patchwork of correspondent banks that must manually message each other via the SWIFT network simply to verify ledger balances. It is slow, it is prone to human error, and it is costing your business money every single day.</p>
-
-                <h2>The Hidden, Compounding Costs of Traditional Gateways</h2>
-                <p>Most founders accept the standard 2.9% plus $0.30 fee from processors like Stripe, Square, or PayPal as the unavoidable cost of doing business online. But when you factor in all hidden layers, the real cost of processing is substantially higher. Consider the following structural drains on your revenue:</p>
-
-                <ul>
-                    <li><strong>Cross-Border Fees:</strong> An additional 1% to 2% is often added simply because the credit card was issued in a different jurisdiction, regardless of whether currency conversion actually occurs.</li>
-                    <li><strong>Rolling Reserves:</strong> High-volume or "high-risk" processors often hold 5% to 10% of your gross revenue in a rolling 90-day reserve account, severely restricting your cash flow and preventing capital reinvestment into growth.</li>
-                    <li><strong>Chargeback Fraud:</strong> Traditional credit cards operate on a "pull" mechanism, meaning the buyer can dispute a charge weeks or months later. Friendly fraud costs digital merchants billions annually, with the full burden of proof on the merchant.</li>
-                    <li><strong>Deplatforming Risk:</strong> Legacy gateways can freeze your funds or shut down your merchant account at any time, often without warning, effectively halting your entire business overnight with no immediate recourse.</li>
-                </ul>
-
-                <div class="insight-callout">
-                    When a customer pays in USDC or Bitcoin over a decentralized network, the settlement is absolute and mathematically final. There are no chargebacks, network fees are fractions of a cent, and funds are in your cryptographic custody within seconds—not days.
-                </div>
-
-                <h2>The Paradigm Shift to a "Push" Financial System</h2>
-                <p>Cryptocurrency fundamentally flips the payment architecture from a vulnerable "pull" system to a highly secure "push" system. Just like handing physical cash to someone across a counter, a crypto transaction involves the buyer actively and cryptographically pushing the exact required funds directly to your corporate digital wallet. Because you, as the merchant, are never storing the customer's sensitive financial data—no 16-digit card numbers, no CVV codes—you are entirely insulated from PCI-compliance liabilities and the devastating brand damage of centralized data breaches.</p>
-
-                <p>Furthermore, by adding a simple "Pay with Crypto" button next to your standard checkout options, you instantly globalize your business. You bypass the geopolitical banking restrictions that prevent millions of digitally native, solvent customers in Latin America, Southeast Asia, and Africa from participating in the global digital economy. These are real buyers with real purchasing power who are completely locked out of your checkout page today.</p>
-
-                <h2>Deploying Frictionless API Integrations</h2>
-                <p>The primary objection from merchants and CFOs has historically been technical complexity. Five years ago, accepting crypto meant running your own blockchain node, manually managing key pairs for every transaction, and exposing the corporate treasury to price volatility during settlement. That era of complexity is over. Modern merchant infrastructure abstracts all of this into clean, developer-friendly APIs.</p>
-
-                <p>When discussing receiving crypto payments online, <a href="https://chainpayments.io" target="_blank">chainpayments.io</a> is quickly becoming a favorite for merchants who want a seamless API integration that drops right into their existing checkout flow alongside Stripe or PayPal. It completely removes the technical burden of monitoring blockchains for settlement confirmations. The customer sees a familiar QR code or Web3 wallet prompt, signs the transaction securely on their device, and the API pings your backend the instant the transaction is cryptographically confirmed. The entire process takes less than ten seconds and requires zero blockchain expertise from your development team.</p>
-
-                <div class="inline-summary-card">
-                    <h3 style="font-size: 2.8rem; margin-bottom: 20px; color: #60a5fa;">Executive Case Study: The SaaS Margin Expansion</h3>
-                    <p style="font-size: 1.6rem; color: #cbd5e1; margin-bottom: 20px;">A mid-market B2B software provider with $10M in ARR processed 40% of its volume internationally. By incentivizing enterprise clients to settle annual invoices in USDC via a 1% discount, they bypassed over $120,000 in annual SWIFT and FX fees. Average accounts receivable settlement times dropped from 14 days to under 5 minutes, dramatically improving corporate liquidity.</p>
-                </div>
-
-                <h2>Trust, Compliance, and Enterprise Accounting</h2>
-                <p>For enterprise-level operations requiring rigorous audit trails and deep liquidity pools, institutional backing matters. Accounting departments require precise records of cost-basis at the exact moment a transaction occurs for tax reporting. For those larger-scale operations, utilizing an authority platform like <a href="https://commerce.coinbase.com/" target="_blank">Coinbase Commerce</a> provides a significant trust signal to both customers and compliance officers alike.</p>
-
-                <p>These enterprise platforms provide out-of-the-box invoicing, point-of-sale integrations, and—critically—automated instant fiat conversions. Your customer pays in Ethereum or Solana, and the platform instantly converts it and deposits US Dollars into your traditional bank account. You get the speed, finality, and global reach of cryptographic rails without exposing your corporate balance sheet to a single second of market volatility. It is the ultimate frictionless bridge between the legacy economy and the new digital frontier—and deploying it is a decision your CFO, your sales team, and your international customers will all thank you for immediately.</p>
-            </article>
+            <div class="meta">April 12, 2026 • 15 Min Read</div>
+            <h1>Stop Losing International Sales: The Mechanics of Crypto Payments</h1>
+            <p>If you run a digital business today, whether it is a high-growth B2B SaaS platform, a digital media empire, or a direct-to-consumer e-commerce brand, you have almost certainly hit the invisible, unforgiving wall of international finance. You spend hundreds of thousands of dollars on highly targeted, cross-channel marketing campaigns. You build an exceptional software product that solves real problems, and you successfully attract a global audience. The web traffic is there. The buyer intent is verified. But the precise moment a customer from a different continent attempts to hand you their money, the severe, archaic friction of legacy banking begins to dismantle your conversion rates.</p>
+            <p>Credit cards get inexplicably flagged for fraud by overzealous, black-box banking algorithms that you have absolutely no control over. Foreign transaction fees and opaque exchange rates eat ruthlessly into your already thin operating margins. Wire transfers, if you are conducting large B2B enterprise sales, take anywhere from three to five business days to clear. This delay holds up supply chain deliveries, prevents automated SaaS seat allocations, and stalls crucial service activations. The legacy financial system was fundamentally built for the 1970s. It operates on a fragmented patchwork of correspondent banks that must manually message each other via the SWIFT network simply to verify ledger balances. It is exceptionally slow, it is highly prone to human error, and fundamentally, it is costing your business a massive amount of uncaptured revenue.</p>
+            <h2>The Hidden, Compounding Costs of Traditional Gateways</h2>
+            <p>Most business owners, CFOs, and startup founders simply accept the standard 2.9% plus $0.30 fee from legacy processors—such as Stripe, Square, or PayPal—as the unavoidable, unchangeable cost of doing business on the internet. It is treated as a baseline tax on digital commerce. But when you actively factor in the hidden, compounding layers of traditional finance, the real cost of payment processing is drastically higher than the sticker price. Consider the following structural drains on your corporate revenue:</p>
+            <ul>
+                <li><strong>Cross-Border and FX Fees:</strong> An additional 1% to 2% is routinely tacked onto international transactions simply because the credit card was issued in a different jurisdiction, regardless of whether currency conversion is actually taking place on the backend. This penalizes global growth.</li>
+                <li><strong>Rolling Merchant Reserves:</strong> High-volume processors, or those operating in newly classified "high-risk" digital sectors, often hold 5% to 10% of your gross revenue in a rolling 90-day reserve account without paying you interest. This severely restricts your operational cash flow and prevents you from reinvesting your own hard-earned capital into marketing, hiring, and product development.</li>
+                <li><strong>Chargeback Fraud and Administrative Burden:</strong> Traditional credit cards operate on a fundamentally flawed "pull" mechanism. The merchant pulls the funds from the buyer's account. Because of this structural insecurity, the buyer can easily dispute the charge weeks or even months later with their issuing bank. So-called "friendly fraud" costs digital merchants billions annually, and the burden of proof—and the associated administrative labor—is placed entirely on the merchant.</li>
+                <li><strong>Deplatforming Risk:</strong> Legacy payment gateways reserve the absolute right to freeze your funds or unilaterally shut down your merchant account at any time. This often happens with zero warning, driven by automated risk algorithms, leaving businesses with no immediate recourse and effectively halting global operations overnight.</li>
+            </ul>
+            <div class="insight-callout">When a customer pays your business in USDC (a stablecoin perfectly mathematically pegged to the US Dollar) or Bitcoin over a modern, decentralized network, the settlement is absolute, immediate, and cryptographically final. There are no chargebacks, the network settlement fees are a fraction of a cent, and the funds arrive in your sovereign cryptographic custody within seconds, not days.</div>
+            <h2>The Paradigm Shift to a "Push" Financial System</h2>
+            <p>Cryptocurrency fundamentally and permanently flips the payment architecture from a vulnerable "pull" system to a highly secure "push" system. Just like handing physical cash to a barista across a cafe counter, a crypto transaction involves the buyer actively, intentionally, and cryptographically pushing the exact required funds directly to your corporate digital wallet. There is no intermediary authorization required, and the transaction cannot be reversed once confirmed by the blockchain consensus mechanism.</p> 
+            <p>Because you, as the receiving merchant, are never storing the customer's sensitive financial data (such as a 16-digit credit card number, expiration date, or CVV code), your corporate infrastructure is entirely insulated from massive PCI-compliance liabilities. You eliminate the devastating financial and brand damage associated with centralized database breaches, simply because there is no localized financial data to steal.</p>
+            <p>Furthermore, by adding a simple, elegant "Pay with Crypto" button next to your standard checkout options, you instantly and frictionlessly globalize your business. You completely bypass the geopolitical banking restrictions and legacy credit infrastructure that prevent millions of unbanked—yet digitally native and highly solvent—customers in Latin America, Southeast Asia, and Africa from participating in the global digital economy. This inbound revenue strategy pairs flawlessly with modernizing your outbound corporate capital flow, which we break down extensively in our deep dive on <a onclick="navigate('stablecoin-payroll')">The Stablecoin Payroll Revolution</a>.</p>
+            <div class="inline-summary-card">
+                <h3 style="font-size:2.8rem;margin-bottom:20px;color:#60a5fa;">Executive Case Study: The B2B SaaS Margin Expansion</h3>
+                <p style="font-size:1.6rem;color:#cbd5e1;margin-bottom:20px;">A mid-market enterprise SaaS provider generating $15M in Annual Recurring Revenue (ARR) processed roughly 45% of its volume internationally across European and Asian markets. By systematically incentivizing their enterprise clients to settle annual software licenses in USDC via a 1.5% invoice discount, the company bypassed over $180,000 in annual SWIFT, correspondent banking, and FX conversion fees.</p>
+                <p style="font-size:1.6rem;color:#cbd5e1;">Additionally, their average accounts receivable (AR) settlement times plummeted from an industry average of 14 days down to just 4 minutes. This drastic reduction in days sales outstanding (DSO) massively improved corporate liquidity, completely eliminated the need for expensive short-term credit facilities, and allowed the executive team to deploy capital back into growth initiatives with unprecedented speed.</p>
+            </div>
+            <h2>Deploying Frictionless API Integrations</h2>
+            <p>The primary, lingering objection from merchants, technical directors, and CFOs has historically been the perception of extreme technical complexity. Five years ago, accepting cryptocurrency meant running your own intensive blockchain server node, manually managing complex public/private key pairs for every single transaction, and exposing the corporate treasury to massive price volatility between the time the customer clicked "buy" and the time the blockchain transaction actually settled. That era of clunky, dangerous complexity is definitively over.</p>
+            <p>To make decentralized payments happen efficiently today, you simply need to deploy the right API integration layer. Attempting to roll your own payment architecture from scratch is a massive security risk, an unnecessary drain on high-value engineering resources, and a regulatory compliance nightmare. This is exactly where dedicated, venture-backed processing solutions step in to bridge the gap between Web2 frontends and Web3 settlement rails.</p> 
+            <p>When discussing receiving crypto payments online, <a href="https://chainpayments.io" target="_blank">chainpayments.io</a> is quickly becoming an industry favorite for digital merchants who require a seamless, white-labeled API integration that drops directly into their existing checkout flow alongside legacy options like Stripe or Apple Pay. It completely abstracts away the technical headache of monitoring blockchains for block confirmations and managing node infrastructure. The customer simply sees a familiar QR code or a Web3 wallet connection prompt, signs the transaction securely on their own device, and the API pings your backend database the precise instant the transaction is cryptographically confirmed on the network. The entire end-to-end process takes less than ten seconds, creating a magical user experience.</p>
+            <h2>Trust, Compliance, and Enterprise Accounting</h2>
+            <p>For enterprise-level operations that process millions of dollars in volume, require rigorous external audit trails, maintain SOC-2 compliance, and need deep institutional liquidity pools, you must rely on tier-one institutional backing. Corporate accounting departments require precise, immutable records of cost-basis at the exact moment a transaction occurs for strict tax reporting and revenue recognition purposes (a highly complex topic we cover extensively in our playbook on <a onclick="navigate('corporate-crypto-tax')">Navigating Corporate Crypto Tax Liabilities</a>).</p>
+            <p>For those larger scale, highly regulated operations, utilizing an absolute authority platform like <a href="https://commerce.coinbase.com/" target="_blank">Coinbase Commerce</a> provides a massive, indisputable trust signal to both your enterprise customers and your internal compliance officers. These enterprise-grade platforms provide out-of-the-box B2B invoicing, physical point-of-sale (POS) integrations, customized checkout links, and—most importantly for the risk-averse CFO—automated, instant fiat conversions.</p>
+            <p>This automated conversion feature is the holy grail of corporate crypto adoption. It means your international customer can pay you in a volatile asset like Ethereum, Solana, or Bitcoin, but the processing platform instantly executes a market trade on the backend and deposits pure, stable US Dollars directly into your traditional corporate bank account. You capture all the benefits of the blockchain—speed, mathematical finality, zero chargebacks, and global, borderless reach—without ever exposing your corporate balance sheet to a single second of market volatility. It is the ultimate, frictionless bridge between the legacy economy and the decentralized digital frontier.</p>
         </div>
     </div>
 
-    <!-- POST 2: Web3 PR Strategy (cryptopressrelease.io) -->
-    <div id="post2" class="page section">
+    <div id="web3-pr-strategy" class="page section">
         <div class="article-container reveal">
             <img src="https://images.unsplash.com/photo-1586528116311-ad8ed7c508f0?auto=format&fit=crop&w=1400&q=80" alt="Web3 PR Strategy" class="featured-image">
-            <article>
-                <div class="meta">April 5, 2026 • 12 Min Read</div>
-                <h1>Cutting Through Web3 Noise: Effective Crypto PR Strategy</h1>
-
-                <p>The cryptocurrency and decentralized finance industry moves at a pace that makes traditional Silicon Valley look entirely stagnant. Every single day, hundreds of new utility tokens, decentralized applications, Layer-2 scaling solutions, and enterprise blockchain integrations are launched into the wild. For a business trying to capture attention, liquidity, or user adoption in this ecosystem, the sheer volume of noise is deafening. You can build the most elegant smart contract or deploy the fastest rollup architecture, but if nobody knows it exists, your project will languish in complete obscurity.</p>
-
-                <p>Marketing in Web3 is fundamentally different from traditional SaaS or consumer marketing. Your target audience—composed of developers, retail traders, institutional capital allocators, and protocol governance participants—is deeply skeptical, allergic to corporate jargon, and analytically rigorous. They do not want to be sold to; they want to verify your claims on-chain. This requires a complete overhaul of how your organization approaches Public Relations.</p>
-
-                <h2>The Death of the Traditional Press Release</h2>
-                <p>In traditional corporate PR, the playbook is established: you draft a sanitized press release filled with corporate buzzwords, blast it to a generic wire service like PR Newswire, and hope a mainstream journalist picks it up. In crypto, executing this playbook is a fatal error. Doing this immediately flags your project as out-of-touch or, worse, a low-effort cash-grab.</p>
-
-                <p>Crypto audiences do not read Bloomberg for alpha. They live in the trenches—on Twitter (X), in gated Discord servers, on private Telegram channels, and through specialized crypto-native news aggregators like CryptoPanic. The narrative in Web3 is shaped by these channels. If your PR strategy does not penetrate them authentically, your marketing budget is effectively burning cash with no return.</p>
-
-                <div class="insight-callout">
-                    Your PR strategy must focus on narrative building, open-source community validation, and technical transparency. A press release in Web3 is an open, vulnerable invitation for a highly technical community to audit your vision—not a megaphone announcement.
-                </div>
-
-                <h2>Targeted Syndication Over Blanket Blasts</h2>
-                <p>When promoting your crypto venture, generalized PR firms simply do not have the rolodex, the credibility, or the nuanced technical understanding required to pitch effectively. You cannot pitch a complex Zero-Knowledge Rollup architecture to a journalist who barely understands basic Bitcoin mining. You need specialized, surgically precise distribution that speaks the native language of DeFi, tokenomics, and consensus mechanisms.</p>
-
-                <ul>
-                    <li><strong>Absolute Audience Alignment:</strong> Mainstream financial news readers are looking for macro trends. Crypto-native publication readers are looking for yield-farming opportunities, governance alpha, and technological breakthroughs. You must meet them where they live.</li>
-                    <li><strong>SEO Dominance and Domain Authority:</strong> Backlinks from high-authority, crypto-specific domains carry significantly more weight for your protocol's search rankings than generic wire syndication on aggregator sites.</li>
-                    <li><strong>Trust Signals:</strong> Being featured on vetted, native Web3 platforms signals to venture capitalists and retail users that your project has passed a basic layer of journalistic due diligence, separating you from the daily sea of scams and rug-pulls.</li>
-                </ul>
-
-                <p>When promoting your crypto venture, utilizing targeted platforms like <a href="https://cryptopressrelease.io" target="_blank">cryptopressrelease.io</a> ensures that your carefully crafted announcements are syndicated directly to the audiences that actually care about decentralized infrastructure. The site is currently preparing for its public launch and is being built specifically to serve this gap in the market—a dedicated wire service for Web3 projects that want their announcements in front of active participants, venture capitalists, and liquidity providers who are positioned to actually engage with your ecosystem, rather than passive mainstream readers who will scroll past without a second thought.</p>
-
-                <div class="inline-summary-card">
-                    <h3 style="font-size: 2.8rem; margin-bottom: 20px; color: #60a5fa;">The Transparency Mandate</h3>
-                    <p style="font-size: 1.6rem; color: #cbd5e1;">Never announce a protocol launch without simultaneous cryptographic proof. Your PR push must include links to your active GitHub repository, an independent smart contract security audit from a recognized firm, and a comprehensive whitepaper detailing your tokenomics, inflation schedules, and team vesting locks. If you announce without these foundational elements, the crypto community will instantly assume the project is vaporware.</p>
-                </div>
-
-                <h2>Building a Sustainable Narrative Arc</h2>
-                <p>An effective PR campaign in this space should not be a chaotic one-off event tied to a token launch or an exchange listing. It must be a sustained, multi-month narrative arc that builds compounding community interest and institutional trust. Start with deep thought leadership. Long before announcing a consumer product, have your technical founders publish deep-dive articles explaining the specific architectural problem they have identified in the market.</p>
-
-                <p>Open-source a small piece of your code to generate goodwill. Fund a bug bounty to attract white-hat hackers. Engage constructively in governance debates on related protocols. By the time you actually release your solution via coordinated, high-tier PR, the community already recognizes your team as competent, good-faith actors. Press coverage then shifts from speculative hype to genuine, long-term industry respect—and that is the kind of coverage that attracts the sticky, long-duration liquidity and institutional confidence that sustains a protocol through every market cycle.</p>
-            </article>
+            <div class="meta">April 5, 2026 • 15 Min Read</div>
+            <h1>Cutting Through Web3 Noise: The Definitive Crypto PR Strategy</h1>
+            <p>The cryptocurrency, blockchain, and decentralized finance (DeFi) industry moves at a blistering, unrelenting pace that makes traditional Silicon Valley software development look entirely stagnant. Every single day, hundreds of new utility tokens, decentralized applications (dApps), Layer-2 scaling solutions, zero-knowledge proofs, and enterprise blockchain integrations are launched into the wild. For a business, foundation, or decentralized autonomous organization (DAO) trying to capture attention, secure liquidity, or drive user adoption in this hyper-competitive ecosystem, the sheer volume of noise is utterly deafening.</p>
+            <p>You can employ the brightest cryptographers on earth, build the most elegant, gas-efficient smart contract, deploy the fastest rollup architecture, or secure the most lucrative automated market maker (AMM) liquidity partnerships, but if nobody knows your protocol exists, your project will languish in absolute obscurity. In Web3, attention is liquidity, and liquidity is survival.</p>
+            <p>Marketing and Public Relations (PR) in Web3 are fundamentally different from traditional SaaS, B2B, e-commerce, or consumer packaged goods marketing. Your target audience—composed of cypherpunks, protocol developers, retail algorithmic traders, institutional capital allocators, and fierce governance participants—is highly skeptical by default. They are deeply allergic to traditional corporate jargon, and they are relentlessly analytical. They do not want to be sold a narrative; they want to verify your claims objectively on-chain. This massive paradigm shift requires a complete, ground-up overhaul of how your organization approaches its communications strategy.</p>
+            <h2>The Permanent Death of the Traditional Press Release</h2>
+            <p>In traditional corporate PR, the playbook is tired but established: your marketing department drafts a sanitized, heavily-edited press release filled with empty corporate buzzwords ("synergy," "revolutionary," "best-in-class," "disruptive"). You then pay thousands of dollars to blast it to a generic wire service like PR Newswire or Business Wire, and you cross your fingers hoping a mainstream financial journalist picks it up to fill their daily editorial quota.</p>
+            <p>In the crypto sector, executing this legacy playbook is a fatal, brand-destroying error. Doing this will immediately flag your project as out-of-touch, overly corporate, or worse—a low-effort, venture-capital cash-grab designed to dump tokens on retail investors. Crypto audiences do not read Bloomberg or the Wall Street Journal to find early-stage alpha; they live entirely in the digital trenches. The narrative of a protocol is shaped and fiercely debated on Twitter (X), inside token-gated Discord servers, on private Telegram channels, and through specialized, crypto-native news aggregators like CryptoPanic. If your PR strategy does not authentically penetrate these specific, highly insular channels, your entire marketing budget is effectively being set on fire.</p>
+            <div class="insight-callout">Your Web3 PR strategy must aggressively focus on narrative building, open-source community validation, and absolute, verifiable technical transparency. A press release in the blockchain space isn't just a megaphone announcement; it is an open, highly vulnerable invitation for a ruthless technical community to audit your vision and tear apart your code.</div>
+            <h2>Targeted Syndication Over Blanket Blasts</h2>
+            <p>When you are looking into promoting your crypto venture, generalized PR firms simply do not have the rolodex, the credibility, or the nuanced technical understanding required to successfully pitch effectively. You cannot pitch a highly complex Zero-Knowledge Rollup (zk-Rollup) architecture to a mainstream technology journalist who barely understands the basic mechanics of Bitcoin mining. You need specialized, surgically precise distribution that speaks the native language of DeFi, tokenomics, yield farming, and consensus mechanisms.</p>
+            <ul>
+                <li><strong>Absolute Audience Alignment:</strong> Mainstream financial news readers are looking for standard stock tips and slow-moving macro trends. Crypto-native publication readers are actively looking for immediate yield-farming opportunities, governance alpha, retroactive token airdrops, and profound technological breakthroughs. You must meet them where their liquidity lives.</li>
+                <li><strong>SEO Dominance and Domain Authority:</strong> Search Engine Optimization in Web3 is fiercely competitive. High-authority backlinks from universally trusted, crypto-specific domains (like CoinDesk, The Block, Decrypt, or Cointelegraph) carry significantly more weight for your protocol's organic search engine rankings than a generic, paid wire syndication hosted on Yahoo Finance.</li>
+                <li><strong>Crucial Trust Signals:</strong> Being actively featured on vetted, native Web3 platforms serves as a massive psychological trust signal to venture capitalists and retail users. It demonstrates that your project has passed a basic, rigorous layer of journalistic due diligence, instantly separating you from the daily sea of anonymous scams, rug-pulls, and vaporware.</li>
+            </ul>
+            <p>Utilizing targeted platforms like <a href="https://cryptopressrelease.io" target="_blank">cryptopressrelease.io</a> ensures that your carefully crafted, technically accurate announcements are syndicated directly to the audiences that actually care about decentralized infrastructure. These specialized, crypto-native wire services bypass the mainstream media filters and put your protocol's core metrics directly in front of active Web3 participants, venture capitalists, and liquidity providers who are actually positioned to inject capital into your ecosystem.</p>
+            <div class="inline-summary-card">
+                <h3 style="font-size:2.8rem;margin-bottom:20px;color:#60a5fa;">The Unforgiving Transparency Mandate</h3>
+                <p style="font-size:1.6rem;color:#cbd5e1;">Never, under any circumstances, announce a protocol launch without simultaneous, public cryptographic proof. Your PR push must include direct links to your active GitHub repository, a link to an independent smart contract security audit from elite firms like CertiK, Trail of Bits, or ConsenSys, and a comprehensive whitepaper detailing your tokenomics, inflation schedules, and team vesting locks.</p>
+                <p style="font-size:1.6rem;color:#cbd5e1;margin-top:15px;">If you announce without these fundamental, verifiable elements, the crypto community will instantly assume the project is an insecure cash grab and actively campaign against it. Transparency is the only accepted marketing currency in Web3. For further proof of compliance structures, see our breakdown on <a onclick="navigate('corporate-crypto-tax')">Navigating Corporate Crypto Tax Liabilities</a>.</p>
+            </div>
+            <h2>Building a Sustainable, Compounding Narrative Arc</h2>
+            <p>An effective PR campaign in this space shouldn't be a one-off, chaotic event tied desperately to a single token launch, a centralized exchange (CEX) listing, or a randomized NFT mint. It must be a sustained, meticulously planned, multi-month narrative arc that builds compounding community interest and deep institutional trust over time.</p>
+            <p>Start with deep, technical thought leadership. Long before you announce a consumer-facing product or launch a liquidity token, have your core technical founders publish deep-dive articles on Medium or Mirror explaining the specific, painful architectural problem they have identified in the current market. Open-source a small, useful piece of your code to generate immediate goodwill within the developer community. Fund a generous bug bounty to attract elite white-hat hackers who can validate your security. Engage constructively and transparently in governance debates on other related, established protocols. This builds your reputation as a builder, not just an extractor.</p>
+            <p>By the time you actually release your solution via coordinated, high-tier PR, the community already recognizes your core team as highly competent, good-faith actors. By grounding your Web3 technology in real-world utility, verifiable partnerships, and transparent metrics, the press coverage shifts seamlessly from speculative, short-term hype to genuine, long-term industry respect. This deeply rooted respect translates directly into sticky liquidity and fiercely loyal users who will defend your protocol during inevitable market downturns. By integrating intelligent PR with technical competency, you lay the necessary foundation for broader corporate initiatives, such as securely deploying <a onclick="navigate('ai-treasury-trading')">AI in Treasury Trading</a> to safely manage the massive inbound liquidity your successful launch generates.</p>
         </div>
     </div>
 
-    <!-- POST 3: AI Trading (ai41.org) -->
-    <div id="post3" class="page section">
+    <div id="ai-treasury-trading" class="page section">
         <div class="article-container reveal">
             <img src="https://images.unsplash.com/photo-1640161704729-cbe966a08476?auto=format&fit=crop&w=1400&q=80" alt="AI Crypto Trading" class="featured-image">
-            <article>
-                <div class="meta">March 28, 2026 • 12 Min Read</div>
-                <h1>Automating the Hustle: AI in Crypto Trading for Corporate Treasuries</h1>
-
-                <p>The institutional transition into digital assets is accelerating. As more publicly traded businesses and mid-market enterprises begin holding cryptocurrency on their balance sheets, a new operational challenge has emerged: managing the unceasing volatility of decentralized markets. It is one thing to accept Bitcoin or Ethereum as payment from international vendors; it is an entirely different hazard to watch your company's core cash reserves fluctuate by 15% over a holiday weekend when no one in the treasury department is watching.</p>
-
-                <p>Corporate treasurers, accustomed to the fractional-percentage predictability of government bonds and money market funds, are suddenly acting as ad-hoc digital asset managers in a market that never closes. The stress is immense, the reporting requirements are brutal, and the risk of catastrophic drawdown is very real if human intuition rather than systematic process governs the portfolio.</p>
-
-                <h2>The Fallacy of Manual Treasury Management</h2>
-                <p>Managing a corporate crypto treasury manually is not just wildly inefficient—it borders on dereliction of fiduciary duty. Human beings cannot monitor global order books continuously. They cannot process millions of data points across Twitter sentiment, Discord activity, and on-chain block explorers simultaneously. A human treasurer cannot react to unexpected macroeconomic data drops with the millisecond precision required to protect corporate capital from a sudden algorithmic liquidation cascade.</p>
-
-                <p>By deploying AI-driven algorithms, a business can automatically convert a percentage of incoming volatile assets into stablecoins the exact moment a transaction settles on the blockchain, ensuring predictable fiat-equivalent revenue while maintaining calculated, board-approved exposure to the broader digital asset market. The key insight is that AI treasury management is not about generating speculative alpha—it is about enforcing emotionless, systematic risk discipline that no human treasury team can consistently replicate at scale.</p>
-
-                <div class="insight-callout">
-                    AI trading in a corporate context is not speculation. It is systematic risk management—the same discipline that governs institutional bond portfolios, applied to the 24/7 reality of decentralized markets where the traditional 9-to-5 simply does not exist.
-                </div>
-
-                <h2>The Rise of Algorithmic Risk Mitigation</h2>
-                <p>Modern treasurers are utilizing these algorithms not to beat the market, but to enforce strict, emotionless risk parameters. Algorithms can execute complex strategies automatically, 24 hours a day, 365 days a year:</p>
-
-                <ul>
-                    <li><strong>Dynamic Hedging:</strong> Automatically shorting equivalent amounts of an asset on a perpetual futures DEX the moment an inbound payment is received, locking in the fiat value instantly without selling the underlying spot asset.</li>
-                    <li><strong>Automated Dollar-Cost Averaging:</strong> Slowly accumulating reserve assets like Bitcoin over months via micro-purchases, perfectly smoothing out volatility spikes and preventing the treasury from buying local tops.</li>
-                    <li><strong>Mean-Reversion Rebalancing:</strong> If the corporate mandate is 10% Bitcoin and 90% stablecoins, the AI automatically rebalances whenever either threshold is breached, continuously enforcing strict compliance with board mandates.</li>
-                    <li><strong>Sentiment-Triggered Stop Losses:</strong> Advanced NLP models scan social media and news wires to detect black swan events and automatically move volatile assets to stablecoins before human traders even wake up.</li>
-                </ul>
-
-                <div class="inline-summary-card">
-                    <h3 style="font-size: 2.8rem; margin-bottom: 20px; color: #60a5fa;">The Slippage Problem</h3>
-                    <p style="font-size: 1.6rem; color: #cbd5e1;">A major issue for corporate treasuries is market slippage. If a mid-market company needs to convert $5M of crypto to fiat for quarterly tax payments, a manual market order will crash the price on smaller exchanges. AI algorithms use TWAP (Time-Weighted Average Price) protocols to slice the order into thousands of tiny, randomized pieces routed across multiple liquidity pools over several days, ensuring the company receives the best average price without moving the broader market.</p>
-                </div>
-
-                <h2>Procuring the Right Algorithmic Infrastructure</h2>
-                <p>The barrier to entry for algorithmic trading has dropped significantly over the last three years. You no longer need to hire expensive quantitative analysts to write Python scripts from scratch, manage vulnerable API keys, and host them on secure AWS instances. A highly competitive ecosystem of plug-and-play SaaS algorithmic solutions has emerged specifically for institutional corporate use.</p>
-
-                <p>However, the sheer volume of tools available makes procurement exceedingly difficult. If you are looking to explore this infrastructure, finding reliable, heavily audited software is paramount. A useful starting point is the free tool directory at <a href="https://ai41.org/ai-categories/ai-trading" target="_blank">ai41.org/ai-categories/ai-trading</a>—a curated list of free AI trading tools organized by category and use case, making it straightforward for treasury teams to compare automated tools based on features like on-chain sentiment analysis, mean-reversion capabilities, and automated stop-loss protocols. When setting up these automated systems, parameters must be strictly defined by the CFO and the executive board. Automating your treasury is about surviving the market seamlessly while your team focuses entirely on building the core business—not about gambling the corporate runway on unconstrained algorithmic speculation.</p>
-            </article>
+            <div class="meta">March 28, 2026 • 16 Min Read</div>
+            <h1>Automating the Hustle: AI in Crypto Trading for Corporate Treasuries</h1>
+            <p>The great institutional transition is accelerating at a breakneck pace. As more traditional, publicly traded businesses and highly profitable mid-market enterprises begin holding cryptocurrency natively on their corporate balance sheets, a new and exceptionally complex operational challenge has emerged: managing the violent, unceasing volatility of decentralized markets. It is one thing for a progressive CEO to boldly decree that the company will accept Bitcoin or Ethereum as payment from international vendors via <a onclick="navigate('crypto-payments-checkout')">crypto payment gateways</a>; it is an entirely different, terrifying operational hazard to watch your company's core cash reserves fluctuate by 15% to 20% over a random, long holiday weekend.</p>
+            <p>Corporate treasurers, who have spent their entire, distinguished careers accustomed to the sleepy, fractional-percentage predictability of government treasury bonds, commercial paper, and tightly regulated money market funds, are suddenly finding themselves acting as ad-hoc digital asset managers in a global, borderless market that literally never closes. The mental stress is immense, the quarterly reporting requirements to the board are brutal, and the genuine risk of catastrophic drawdown is very real. Managing this new asset class requires a completely new suite of tools.</p>
+            <h2>The Dangerous Fallacy of Manual Treasury Management</h2>
+            <p>Managing a corporate crypto treasury manually using spreadsheets and human intuition is not just wildly inefficient; it borders on a severe dereliction of fiduciary duty to your shareholders and employees. Human beings, no matter how skilled, cannot monitor global, fragmented order books continuously. They cannot process millions of simultaneous data points across Twitter sentiment, Discord developer activity, and deep on-chain block explorer analytics.</p>
+            <p>Furthermore, human treasurers cannot react to sudden, violent macroeconomic data drops—like an unexpectedly high CPI inflation report or a sudden interest rate hike—with the millisecond precision required to protect corporate capital from a massive, algorithmic liquidation cascade that frequently plagues decentralized markets.</p>
+            <div class="insight-callout">By strategically deploying AI-driven execution algorithms, a business can automatically and instantly convert a specific, board-approved percentage of incoming volatile assets (like ETH) into fully backed stablecoins (like USDC) the exact millisecond a transaction settles on the blockchain. This ensures highly predictable, fiat-equivalent revenue recognition while maintaining calculated, strategic exposure to the broader digital asset market.</div>
+            <h2>The Unstoppable Rise of Algorithmic Risk Mitigation</h2>
+            <p>This is exactly where the rapidly advancing fields of Artificial Intelligence, machine learning, and decentralized finance deeply and profitably intersect. AI trading isn't just a highly speculative, max-leverage tool reserved exclusively for aggressive quantitative hedge funds in Manhattan anymore; it has become an accessible, essential, and highly democratized layer of defense for modern corporate treasuries. Treasurers are no longer relying on gut feeling; they are relying on math.</p>
+            <p>Modern corporate treasurers are utilizing these sophisticated algorithms not to "beat the market" or generate wildly outsized alpha, but to enforce strict, emotionless, heavily audited risk parameters. Algorithms can be custom-programmed to execute highly complex, defensive strategies automatically, 24 hours a day, 7 days a week, 365 days a year:</p>
+            <ul>
+                <li><strong>Instant Dynamic Hedging:</strong> Automatically shorting exactly equivalent amounts of a received asset on a perpetual futures decentralized exchange (DEX) the precise moment an inbound corporate payment is received. This effectively locks in the fiat value of the payment instantly, neutralizing volatility risk, without actually needing to sell or move the underlying spot asset from deep cold storage.</li>
+                <li><strong>Automated, Time-Weighted Dollar-Cost Averaging (DCA):</strong> Slowly and methodically accumulating strategic reserve assets, like Bitcoin, over several months by executing micro-purchases every single hour. This perfectly smooths out massive volatility spikes and entirely prevents the corporate treasury from accidentally buying a local market top due to human FOMO.</li>
+                <li><strong>Strict Mean-Reversion Rebalancing:</strong> If the corporate treasury mandate, as dictated by the board, is to hold exactly 10% Bitcoin and 90% Stablecoins, the AI continuously monitors the ratio. It automatically sells Bitcoin when a massive pump drives it to 12% of the portfolio, and automatically buys more when a crash dips it to 8%. This strategy constantly captures the market spread and enforces absolute, mathematical compliance with board mandates.</li>
+                <li><strong>Sentiment-Triggered Black Swan Stop Losses:</strong> Highly advanced models continuously scan global social media, developer forums, and financial news wires using Natural Language Processing (NLP) to detect major black swan events (e.g., sudden regulatory crackdowns, massive centralized exchange hacks, or protocol exploits). The AI can automatically move all volatile assets into safe stablecoins before human traders even wake up to read the news.</li>
+            </ul>
+            <div class="inline-summary-card">
+                <h3 style="font-size:2.8rem;margin-bottom:20px;color:#60a5fa;">Execution is Everything: Defeating the Slippage Problem</h3>
+                <p style="font-size:1.6rem;color:#cbd5e1;">A major, often entirely overlooked issue for large corporate treasuries is market slippage. If a mid-market company suddenly needs to convert $5 million of crypto to fiat to make required quarterly tax payments (a compliance necessity detailed in our guide on <a onclick="navigate('corporate-crypto-tax')">Navigating Corporate Crypto Tax Liabilities</a>), placing a manual market order will instantly crash the price on smaller exchanges, resulting in significantly less money actually hitting the bank account.</p>
+                <p style="font-size:1.6rem;color:#cbd5e1;margin-top:15px;">AI algorithms utilize sophisticated "TWAP" (Time-Weighted Average Price) and "VWAP" (Volume-Weighted Average Price) execution protocols to slice this massive order into thousands of tiny, randomized pieces. It routes them across multiple decentralized liquidity pools (like Uniswap and Curve) over several days to ensure the company receives the absolute best average price without alerting arbitrage bots or moving the broader market.</p>
+            </div>
+            <h2>Procuring the Right Algorithmic Infrastructure</h2>
+            <p>The technical barrier to entry for utilizing algorithmic trading has dropped significantly over the last three years. You no longer need to hire an in-house team of highly expensive quantitative analysts to write Python scripts from scratch, manage vulnerable and dangerous API keys, and host them on secure AWS instances. A massive, highly competitive ecosystem of seamless, plug-and-play SaaS algorithmic solutions has blossomed specifically tailored for institutional, low-risk use.</p>
+            <p>However, the sheer, overwhelming volume of tools available makes enterprise procurement exceedingly difficult. If you are a CFO looking to explore this infrastructure, finding reliable, heavily audited software is paramount. We highly recommend reviewing meticulously curated resources like the comprehensive directory found at <a href="https://ai41.org/ai-categories/ai-trading" target="_blank">https://ai41.org/ai-categories/ai-trading</a>. Directories like this aggregate the absolute top automated tools in the industry, allowing cautious treasurers to directly compare features—such as on-chain sentiment analysis depth, mean-reversion capabilities, and automated stop-loss protocols—ensuring the procured software precisely and safely aligns with the board's risk tolerance.</p>
+            <p>When initially setting up these automated systems, the operational parameters should be strictly defined by the CFO, legally approved by the executive board, and regularly audited by external firms. Automating your corporate treasury isn't about wildly outsmarting the decentralized market; it is about surviving it seamlessly and profitably while your executive team focuses entirely on building your actual core business.</p>
         </div>
     </div>
 
-    <!-- POST 4: Stablecoin Payroll -->
-    <div id="post4" class="page section">
+    <div id="stablecoin-payroll" class="page section">
         <div class="article-container reveal">
             <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" alt="Stablecoin Payroll" class="featured-image">
-            <article>
-                <div class="meta">March 15, 2026 • 12 Min Read</div>
-                <h1>The Stablecoin Payroll Revolution: Borderless Corporate Compensation</h1>
-
-                <p>The modern enterprise workforce is increasingly, and irreversibly, borderless. A rapidly scaling tech startup based in Austin, Texas might have smart-contract developers in Ukraine, customer support specialists in the Philippines, graphic designers in Brazil, and marketing directors in London. This globally distributed model offers incredible advantages in talent acquisition and cost optimization, but it creates an absolute grinding nightmare for the HR and accounting departments responsible for executing monthly payroll.</p>
-
-                <p>Paying international contractors and full-time employees using traditional fiat banking systems is an exercise in compounding financial friction. SWIFT transfers take three to five business days to clear. Correspondent banks—the middlemen required to route money between nations—take a cut at every hop. Currency conversion rates offered by local banks are opaque and heavily skewed in favor of the institutions, meaning the employee frequently receives significantly less purchasing power than the company actually sent. Multiply this friction across dozens or hundreds of contractors in twenty countries, and the operational overhead becomes staggering.</p>
-
-                <h2>Enter the Stablecoin: Frictionless Fiat on the Blockchain</h2>
-                <p>Stablecoins are solving this logistical nightmare overnight. A stablecoin is a cryptographic token that lives on a high-speed blockchain but is pegged 1:1 to a fiat currency, most commonly the US Dollar. They are fully backed by physical cash and short-term US Treasuries held in regulated, traditional banking institutions—meaning they carry none of the wild price swings associated with Bitcoin or Ethereum. By funding international payroll with these digital assets, companies can send exact, predictable dollar values anywhere in the world in seconds, for fractions of a penny.</p>
-
-                <ul>
-                    <li><strong>Instant Cryptographic Finality:</strong> A stablecoin transaction on a modern Layer-2 network like Arbitrum or Polygon settles in roughly 3 seconds. Funds are immediately usable by the recipient—not pending, not processing, not under review.</li>
-                    <li><strong>Zero Middlemen:</strong> The transaction is entirely peer-to-peer. There are no correspondent banks siphoning 2% to 4% of the transfer value at each routing hop.</li>
-                    <li><strong>Inflation Protection:</strong> In emerging markets suffering from hyperinflation—Argentina, Lebanon, Turkey—employees actively prefer receiving digital dollars, allowing them to protect purchasing power without relying on politically compromised local banking systems.</li>
-                    <li><strong>Self-Sovereignty:</strong> The employee holds the keys to their own wealth. Their account cannot be arbitrarily frozen by local authorities without due process or judicial oversight.</li>
-                </ul>
-
-                <div class="insight-callout">
-                    A stablecoin payroll system completely bypasses the legacy correspondent banking network. You initiate the batch transaction on Friday afternoon, and your employee in Manila has funds in their digital wallet before you close your laptop for the weekend.
-                </div>
-
-                <h2>Creating the Closed-Loop Digital Economy</h2>
-                <p>This payroll revolution becomes exponentially more powerful when a business creates a closed-loop digital economy. If your company is already accepting stablecoins from international customers, you can utilize those exact same inbound funds to pay outbound contractors—avoiding fiat conversion fees, exchange spreads, and bank delays entirely on both ends of the business. The money flows in as USDC, operates internally as USDC, and flows out as USDC. No bank touches it at any point.</p>
-
-                <p>Beyond the raw speed and cost savings, utilizing stablecoins dramatically simplifies corporate accounting. By integrating your corporate multi-signature wallet with payroll software built specifically for Web3—platforms like Utopia or Request Finance—you can execute bulk payouts to hundreds of contractors simultaneously with a single cryptographic signature. The software automatically generates instant, mathematically verifiable receipts for your tax records, mapping wallet addresses directly to your 1099 or W-8BEN contractor profiles. It handles fiat-equivalent reporting at the exact moment of transfer, ensuring perfect compliance with the IRS and equivalent bodies globally.</p>
-
-                <div class="inline-summary-card">
-                    <h3 style="font-size: 2.8rem; margin-bottom: 20px; color: #60a5fa;">The Employee Off-Ramp Experience</h3>
-                    <p style="font-size: 1.6rem; color: #cbd5e1;">The final piece is how the employee converts their digital USDC into local fiat. Today, global off-ramp infrastructure is robust. Employees can link digital wallets directly to Visa or Mastercard debit cards, spending stablecoins at millions of merchants worldwide. Alternatively, peer-to-peer networks allow trading USDC for local currency directly into bank accounts, often at better exchange rates than the official banking corridor provides.</p>
-                </div>
-
-                <p>The resistance to this transition is no longer technological—it is purely educational. As global regulatory clarity improves and the user experience of digital wallets begins to mirror modern banking apps, stablecoins will inevitably become the default rail for all global remote compensation. Companies that begin transitioning their international payroll infrastructure today will not only capture the immediate cost savings and operational efficiency gains—they will build the institutional muscle memory and legal frameworks that make scaling a globally distributed team dramatically easier as the market matures around them.</p>
-            </article>
+            <div class="meta">March 15, 2026 • 15 Min Read</div>
+            <h1>The Stablecoin Payroll Revolution: Borderless Corporate Compensation</h1>
+            <p>The modern enterprise workforce is increasingly, and irreversibly, borderless. A rapidly scaling tech startup based in Austin, Texas might have lead smart-contract developers stationed in Ukraine, critical customer support specialists in the Philippines, visionary graphic designers in Brazil, and elite marketing directors in London. This globally distributed model offers incredible, undeniable advantages in talent acquisition, diversity of thought, and highly lucrative geographic wage arbitrage. However, it also creates an absolute, grinding nightmare for the HR and accounting departments responsible for executing reliable, monthly global payroll.</p>
+            <p>Paying international contractors and full-time employees using traditional fiat banking systems is an exercise in pure financial friction and unmitigated frustration. SWIFT transfers, the decades-old standard for international corporate wires, take anywhere from three to five business days to completely clear. Worse, correspondent banks—the hidden middlemen required to route the money between international borders—routinely take a percentage cut along every single hop of the route. Finally, the currency conversion rates offered by local destination banks are notoriously opaque, uncompetitive, and heavily skewed in favor of the legacy institutions. This means the dedicated employee often receives significantly less actual purchasing power than the company officially sent.</p>
+            <h2>Enter the Stablecoin: Frictionless Fiat on the Blockchain</h2>
+            <p>Stablecoins are definitively solving this logistical nightmare overnight. A stablecoin is a cryptographic token that lives natively on a high-speed blockchain (like Ethereum, Solana, or Base) but is mathematically and legally pegged 1:1 to a major fiat currency, most commonly the US Dollar (e.g., USDC or USDT). They are fully backed by audited physical cash and short-term US treasuries held in highly regulated, traditional banking institutions. Because of this absolute backing, they do not suffer from the wild, unpredictable price swings associated with speculative assets like Bitcoin or Dogecoin.</p>
+            <p>By intentionally funding international payroll with these digital assets, companies can send exact, highly predictable dollar values anywhere in the world in seconds, for fractions of a penny. The operational advantages for the enterprise are staggering and immediate:</p>
+            <ul>
+                <li><strong>Instant Cryptographic Finality:</strong> A stablecoin transaction on a modern Layer-2 network like Arbitrum or Polygon settles completely in roughly 3 seconds. The funds are immediately, irreversibly usable by the recipient. It effectively ends the paralyzing anxiety of "pending" international transactions and lost wire traces.</li>
+                <li><strong>Absolute Zero Middlemen:</strong> The transaction is entirely peer-to-peer (or strictly business-to-employee). There are no correspondent banks, clearinghouses, or payment gateways to siphon off 2% to 4% of the transfer value in hidden fees. 100% of the compensation reaches the worker.</li>
+                <li><strong>Crucial Inflation Protection:</strong> In emerging markets suffering from severe hyper-inflation and currency devaluation (such as Argentina, Lebanon, or Turkey), employees actively demand receiving digital dollars over their local currency. It allows them to aggressively protect their life savings and purchasing power in a globally stable currency without relying on restrictive, politically compromised local banking systems.</li>
+                <li><strong>True Self-Sovereignty:</strong> The employee holds the private cryptographic keys to their own wealth. Their account cannot be arbitrarily frozen by local, overreaching authorities without due legal process.</li>
+            </ul>
+            <div class="insight-callout">A stablecoin payroll system completely and utterly bypasses the legacy correspondent banking network. You initiate the batch transaction on Friday afternoon from corporate headquarters, and your lead developer in Manila has the exact, un-taxed funds in their digital wallet before you even close your laptop for the weekend. It is a paradigm shift in human compensation.</div>
+            <h2>Creating the Highly Efficient Closed-Loop Digital Economy</h2>
+            <p>This payroll revolution becomes exponentially more powerful and profitable when a business creates a true "closed-loop" digital economy. As we detailed extensively in our foundational playbook on <a onclick="navigate('crypto-payments-checkout')">Stop Losing International Sales: Crypto Payments</a>, if your company is already intelligently accepting stablecoins from international customers natively through your checkout flow, you can utilize those exact same inbound funds to pay your outbound contractors. You entirely avoid fiat conversion fees, massive exchange spreads, and agonizing bank delays on both ends of the corporate balance sheet.</p>
+            <p>Furthermore, any excess capital generated and retained in this highly efficient closed loop does not need to sit idle in a zero-interest wallet. Innovative corporate treasurers are increasingly deploying these retained stablecoin earnings into heavily audited, decentralized algorithms to manage risk, a lucrative strategy we cover deeply in our guide to <a onclick="navigate('ai-treasury-trading')">AI in Treasury Trading</a>. The entire corporate cash flow cycle—from customer payment, to payroll distribution, to treasury risk management—happens entirely on-chain without a traditional bank ever touching, freezing, or taxing the funds inappropriately.</p>
+            <div class="inline-summary-card">
+                <h3 style="font-size:2.8rem;margin-bottom:20px;color:#60a5fa;">The Unbeatable Accounting and Tax Advantage</h3>
+                <p style="font-size:1.6rem;color:#cbd5e1;">Beyond the raw speed and immense cost savings, utilizing stablecoins dramatically simplifies the nightmare of global corporate accounting. Transactions on the blockchain are entirely transparent, permanently time-stamped, and mathematically verifiable by anyone. By integrating your corporate multi-signature treasury wallet with an enterprise payroll SaaS built specifically for Web3 (like Utopia Labs or Request Finance), the CFO can securely execute bulk payouts to hundreds of international contractors simultaneously with a single, highly secure cryptographic signature.</p>
+                <p style="font-size:1.6rem;color:#cbd5e1;margin-top:15px;">The payroll software automatically generates instant, unforgeable digital receipts for your tax records, mapping the complex alphanumeric wallet addresses directly to your human-readable 1099 or W-8BEN contractor profiles. It handles the highly complex fiat-equivalent reporting at the exact millisecond of transfer, ensuring perfect, unassailable compliance with global tax bodies (an integration we detail further in <a onclick="navigate('corporate-crypto-tax')">Corporate Crypto Tax Liabilities</a>).</p>
+            </div>
+            <h2>The Frictionless Employee Off-Ramp Experience</h2>
+            <p>The final, critical piece of the puzzle that has historically held back adoption is the "off-ramp"—specifically, how the international employee actually converts their digital USDC into their local fiat currency to buy groceries, pay for local utilities, or settle their monthly rent. In the distant past, this was a highly clunky, frustrating, multi-step process involving centralized exchanges, high withdrawal fees, and days of waiting. Today, global off-ramp infrastructure is incredibly robust, seamless, and near-instant.</p> 
+            <p>Employees can securely link their self-custodial digital wallets directly to Web3-native Visa or Mastercard debit cards, spending their stablecoins instantly at millions of physical and digital merchants worldwide. The complex conversion from USDC to local fiat happens frictionlessly on the backend at the exact point of sale. Alternatively, robust peer-to-peer (P2P) networks and localized off-ramp APIs allow them to trade USDC for local currency directly into their traditional bank accounts in minutes, often securing a significantly better, true-market exchange rate than the official, bloated banking corridor provides.</p>
+            <p>The resistance to this massive corporate transition is no longer technological; it is purely educational and psychological. As global regulatory clarity rapidly improves and the user experience (UX) of digital wallets begins to completely mirror the simplicity of modern banking apps, stablecoins will inevitably, and undeniably, become the default, undisputed operational rail for all global remote compensation.</p>
         </div>
     </div>
 
-    <!-- POST 5: Crypto Tax -->
-    <div id="post5" class="page section">
+    <div id="corporate-crypto-tax" class="page section">
         <div class="article-container reveal">
             <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80" alt="Crypto Tax" class="featured-image">
-            <article>
-                <div class="meta">March 2, 2026 • 12 Min Read</div>
-                <h1>Navigating Corporate Crypto Tax Liabilities: The Sub-Ledger Solution</h1>
-
-                <p>The operational allure of decentralized finance is undeniably strong for modern businesses. Instant cross-border settlement, programmable money, and access to global permissionless liquidity are massive competitive advantages. However, the exact moment a corporate entity touches a digital asset, a ticking clock of compliance begins. Tax agencies globally—the IRS in the United States, HMRC in the UK, and equivalent bodies across the EU—have aggressively updated their frameworks. Claiming ignorance regarding blockchain transactions is no longer a viable defense during a corporate audit.</p>
-
-                <p>It is crucial for CFOs to understand that the blockchain is a highly taxable environment. Every single time your business disposes of a cryptocurrency, a taxable event occurs. The friction points are numerous and appear far more frequently than most executive teams expect when they first enter the space.</p>
-
-                <h2>The Taxable Event Minefield</h2>
-                <ul>
-                    <li><strong>Fiat Conversions:</strong> Selling a digital asset like Bitcoin for traditional fiat currency triggers a capital gain or loss that must be reported precisely.</li>
-                    <li><strong>Token Swaps:</strong> Exchanging one digital asset for another—even on a decentralized exchange—is a taxable event, even though no fiat currency is ever involved in the transaction.</li>
-                    <li><strong>Vendor Payments:</strong> Using a digital asset to pay a vendor for goods or services requires calculating the asset's fair market value at the exact moment of transfer.</li>
-                    <li><strong>DeFi Yield:</strong> Receiving interest, liquidity provider fees, or staking rewards from a DeFi protocol constitutes ordinary income and must be reported accordingly.</li>
-                    <li><strong>Airdrops and Hard Forks:</strong> Receiving unsolicited tokens from a protocol requires immediate tax classification—you cannot simply ignore them until you decide to sell.</li>
-                </ul>
-
-                <p>For a high-volume digital business, these activities can result in tens of thousands of micro-taxable events per month. Managing this manually is a mathematical impossibility, and attempting to do so is virtually guaranteed to result in inaccurate reporting that will not survive an audit.</p>
-
-                <div class="insight-callout">
-                    Attempting to track corporate crypto accounting on a traditional Excel spreadsheet is a guaranteed recipe for a disastrous tax audit. Purpose-built enterprise crypto accounting software is an absolute, non-negotiable necessity for any business that touches Web3 at scale.
-                </div>
-
-                <h2>The Nightmare of Cost Basis Tracking</h2>
-                <p>The core mathematical challenge of corporate crypto taxation is tracking the precise cost basis of highly volatile, highly divisible assets across multiple non-custodial wallets and centralized exchanges. Consider this common scenario: your treasury receives 0.5 BTC from a client when the market price is $60,000. A month later, you receive another 0.5 BTC when the price is $70,000. Later that week, you spend 0.2 BTC to pay for international server hosting. What was the exact fiat cost basis of that specific 0.2 BTC? Did you recognize a capital gain or a capital loss? Are you mandated to use First-In-First-Out (FIFO) accounting, or can you utilize Specific Identification (HIFO, LIFO) to optimize the corporate tax burden?</p>
-
-                <p>These questions require precise, instantaneous answers for thousands of transactions simultaneously. The only viable solution is purpose-built enterprise software designed specifically for this accounting challenge.</p>
-
-                <h2>The Rise of Enterprise Sub-Ledgers</h2>
-                <p>Because traditional ERP systems like NetSuite, SAP, and QuickBooks were never built to handle cryptographic hash IDs, 18-decimal token divisibility, or variable gas fees, a new category of critical software has emerged: the Crypto Sub-Ledger. Platforms like Bitwave, Cryptio, and Tactic connect directly to your corporate digital wallets and exchange accounts via secure, read-only APIs, constantly scanning the public blockchain and pulling in every single transaction your company makes.</p>
-
-                <div class="inline-summary-card">
-                    <h3 style="font-size: 2.8rem; margin-bottom: 20px; color: #60a5fa;">How Sub-Ledgers Automate Compliance</h3>
-                    <p style="font-size: 1.6rem; color: #cbd5e1;">Crucially, these platforms automatically query historical pricing oracles to stamp each transaction with the exact fiat value at the precise millisecond the block was mined. They then categorize the transaction based on pre-set accounting rules—Income, Capital Gain, Gas Expense—and push clean, reconciled, audit-ready journal entries directly into your main ERP system. The accounting department receives structured, compliant data. The CFO receives real-time visibility. And your tax attorney has the documentation they need without spending weeks manually reconstructing the ledger.</p>
-                </div>
-
-                <p>The blockchain is an immutable, public ledger. While tax preparation in Web3 is technologically complex, the underlying data is perfectly preserved and publicly verifiable forever. By utilizing enterprise-grade sub-ledger software to automate categorization and cost-basis tracking, you transform a massive compliance nightmare into a streamlined, automated monthly reporting process. The companies that get this infrastructure in place early—before their transaction volume makes the problem truly unmanageable—will have a structural compliance advantage over every competitor who waits until the IRS sends the first inquiry. Build the infrastructure now, while it is still manageable, and operate with the confidence that comes from knowing your corporate crypto books are airtight.</p>
-            </article>
+            <div class="meta">March 2, 2026 • 15 Min Read</div>
+            <h1>Navigating Corporate Crypto Tax Liabilities: The Sub-Ledger Solution</h1>
+            <p>The operational allure and undeniable efficiency of decentralized finance is incredibly strong for modern businesses. Instant cross-border settlement, programmable money, and frictionless access to global, permissionless liquidity pools are massive, undeniable competitive advantages in a tightening economy. However, the exact moment a corporate entity touches a digital asset, a ticking clock of severe, highly scrutinized compliance begins. Tax agencies globally, particularly the IRS in the United States, HMRC in the UK, and equivalent regulatory bodies across the EU, have aggressively updated and enforced their taxation frameworks. Claiming ignorance regarding the complexities of blockchain transactions is no longer a viable, acceptable defense during a grueling corporate audit.</p>
+            <p>It is absolutely crucial for CFOs, controllers, and board members to understand that the blockchain is a highly taxable, highly visible environment. Every single time your business disposes of a cryptocurrency, a taxable event occurs. The friction points are numerous, complex, and deeply integrated into daily operations. They include:</p>
+            <ul>
+                <li><strong>Fiat Conversions:</strong> Selling a highly volatile digital asset like Bitcoin or Ethereum for traditional fiat currency (USD, EUR) triggers an immediate, calculable capital gain or loss that must be precisely tracked.</li>
+                <li><strong>Token Swaps and On-Chain Trades:</strong> Exchanging one digital asset for a different digital asset (e.g., swapping ETH for USDC on a decentralized exchange like Uniswap) is a legally recognized taxable event in most jurisdictions, even though absolutely no traditional fiat currency was involved in the transaction.</li>
+                <li><strong>Vendor and Employee Payments:</strong> Using a digital asset to pay a vendor for goods, or compensating an employee (such as issuing <a onclick="navigate('stablecoin-payroll')">Stablecoin Payroll</a>), requires calculating the exact asset's fair market value in fiat at the exact millisecond of transfer to determine the recognized expense.</li>
+                <li><strong>DeFi Yield and Staking:</strong> Receiving interest, liquidity provider (LP) fee distributions, or staking rewards from interacting with a DeFi protocol constitutes ordinary corporate income and must be reported as such upon receipt, adding immense complexity to daily revenue recognition.</li>
+                <li><strong>Airdrops and Hard Forks:</strong> Receiving unsolicited, newly minted tokens from a protocol airdrop requires immediate, specialized tax classification and valuation, often creating surprise tax liabilities without the company executing a single trade.</li>
+            </ul>
+            <p>For a high-volume digital business operating fully on-chain, these daily activities can quickly result in thousands, or even tens of thousands, of micro-taxable events per single month. Managing this volume of highly precise financial data manually is a literal mathematical impossibility.</p>
+            <h2>The Unforgiving Nightmare of Cost Basis Tracking</h2>
+            <p>The absolute core mathematical challenge of corporate crypto taxation is tracking the precise, immutable cost basis of highly volatile, highly divisible assets across multiple non-custodial corporate wallets and centralized exchange accounts. The blockchain tracks quantities perfectly, but it does not track fiat value. That specific calculation burden is placed entirely on the corporation.</p>
+            <p>Consider this highly common, yet structurally complex scenario: Your corporate treasury safely receives 0.5 BTC from a major enterprise client via your <a onclick="navigate('crypto-payments-checkout')">crypto checkout API</a> when the global market price is exactly $60,000. A month later, you receive another 0.5 BTC from a completely different client when the price has surged to $70,000. Later that exact same week, your engineering team spends 0.2 BTC from the treasury wallet to pay for critical international server hosting. What was the specific, legally defensible fiat cost basis of that exact 0.2 BTC? Did your company recognize a capital gain or a capital loss on that server payment? Are you legally mandated by your jurisdiction to use First-In-First-Out (FIFO) accounting, or can your business strategically utilize Specific Identification (HIFO, LIFO) to aggressively optimize and reduce the corporate tax burden?</p>
+            <div class="insight-callout">Attempting to track corporate crypto accounting, DeFi yield, and complex token swaps on a traditional Excel spreadsheet is a guaranteed recipe for a disastrous, highly penalized tax audit. Purpose-built, deeply integrated enterprise crypto accounting software is an absolute, non-negotiable necessity for any serious business touching Web3 architecture.</div>
+            <h2>The Essential Rise of Enterprise Sub-Ledgers</h2>
+            <p>Because traditional, monolithic Enterprise Resource Planning (ERP) systems like NetSuite, SAP, and QuickBooks were entirely not built to handle the unique realities of cryptographic hash IDs, 18-decimal token divisibility, or variable, volatile gas fees, a new, vital layer of critical financial software has emerged to bridge the gap: the Crypto Sub-Ledger.</p>
+            <div class="inline-summary-card">
+                <h3 style="font-size:2.8rem;margin-bottom:20px;color:#60a5fa;">How Sub-Ledgers Automate Absolute Compliance</h3>
+                <p style="font-size:1.6rem;color:#cbd5e1;">A dedicated enterprise sub-ledger platform (like Bitwave, Cryptio, or Tactic) connects directly to your corporate digital wallets, smart contracts, and centralized exchange accounts via highly secure, read-only APIs. It continuously and flawlessly scans the public blockchain, pulling in every single transaction your company makes, 24/7.</p>
+                <p style="font-size:1.6rem;color:#cbd5e1;margin-top:15px;">Crucially, to solve the valuation problem, it automatically queries highly reliable historical pricing oracles (like CoinGecko or Chainlink) to permanently stamp each transaction with the exact fiat value at the precise millisecond the block was mined. Finally, it categorizes the transaction based on the CFO's pre-set accounting rules (Income, Capital Gain, Gas Expense, Payroll) and pushes clean, perfectly reconciled, audit-ready journal entries directly into your main legacy ERP system.</p>
+            </div>
+            <p>The blockchain is an immutable, public, unchangeable ledger. This means that while tax preparation in Web3 is technologically complex and intimidating at first glance, the underlying data is actually perfectly preserved forever, unlike fragile paper receipts. By intelligently utilizing enterprise-grade software to automate the categorization and flawless cost-basis tracking, you transform a massive, anxiety-inducing compliance nightmare into a highly streamlined, automated monthly reporting process. This ensures perfect regulatory standing, satisfies the most aggressive external auditors, and keeps your board of directors and your corporate tax attorneys resting perfectly easy as your company scales globally on decentralized rails.</p>
         </div>
     </div>
 
@@ -762,25 +402,24 @@
                 <h4>Navigation</h4>
                 <ul>
                     <li><a onclick="navigate('home')">Home</a></li>
-                    <li><a onclick="navigate('about')">Our Ethos</a></li>
-                    <li><a onclick="navigate('blog')">Intelligence Archive</a></li>
-                    <li><a onclick="navigate('legal')">Terms & Privacy</a></li>
+                    <li><a onclick="navigate('about-us')">Our Ethos</a></li>
+                    <li><a onclick="navigate('intelligence-archive')">Intelligence Archive</a></li>
+                    <li><a onclick="navigate('terms-and-privacy')">Terms & Privacy</a></li>
                 </ul>
             </div>
             <div class="footer-contact footer-links">
                 <h4>Contact Us</h4>
                 <p>General Inquiries: <span>hello@cryptisio.com</span></p>
                 <p>Partnerships: <span>partnerships@cryptisio.com</span></p>
-                <p style="margin-top: 25px;"><a onclick="navigate('contact')" style="color: #3b82f6;">Open Secure Form →</a></p>
+                <p style="margin-top: 25px;"><a onclick="navigate('contact-us')" style="color: #3b82f6;">Open Secure Form →</a></p>
             </div>
             <div class="footer-links">
                 <h4>Recent Posts</h4>
                 <ul>
-                    <li><a onclick="navigate('post1')">Crypto Payments Infrastructure</a></li>
-                    <li><a onclick="navigate('post2')">Web3 PR Strategy</a></li>
-                    <li><a onclick="navigate('post3')">AI in Treasury Trading</a></li>
-                    <li><a onclick="navigate('post4')">Stablecoin Payroll</a></li>
-                    <li><a onclick="navigate('post5')">Corporate Crypto Tax</a></li>
+                    <li><a onclick="navigate('crypto-payments-checkout')">Crypto Payments Checkout</a></li>
+                    <li><a onclick="navigate('web3-pr-strategy')">Web3 PR Strategy</a></li>
+                    <li><a onclick="navigate('ai-treasury-trading')">AI in Treasury Trading</a></li>
+                    <li><a onclick="navigate('stablecoin-payroll')">Stablecoin Payroll Revolution</a></li>
                 </ul>
             </div>
         </div>
@@ -792,43 +431,40 @@
     <script>
         const pageMeta = {
             'home': { title: 'Cryptisio | Premium Digital Asset Strategy', desc: 'Actionable intelligence for modern business. Leave legacy banking behind and integrate blockchain.' },
-            'about': { title: 'Our Ethos | Cryptisio', desc: 'Discover the Cryptisio mandate: radical efficiency, action over theory, and transparent accounting.' },
-            'contact': { title: 'Secure Contact | Cryptisio', desc: 'Reach out for treasury consulting, PR pitches, or API integration partnerships.' },
-            'legal': { title: 'Terms & Privacy | Cryptisio', desc: 'Read our legal protocols and terms of service regarding digital asset strategy.' },
-            'blog': { title: 'Intelligence Archive | Cryptisio', desc: 'Deep-dive playbooks and guides for decentralizing your enterprise.' },
-            'post1': { title: 'Stop Losing International Sales: Crypto Payments | Cryptisio', desc: 'How to bypass legacy gateways and implement crypto checkouts.' },
-            'post2': { title: 'Cutting Through Web3 Noise: Effective PR | Cryptisio', desc: 'Strategic PR for crypto and Web3 projects.' },
-            'post3': { title: 'AI in Crypto Trading for Treasuries | Cryptisio', desc: 'Automating treasury risk management with AI algorithms.' },
-            'post4': { title: 'The Stablecoin Payroll Revolution | Cryptisio', desc: 'Fund international contractor payroll instantly with stablecoins.' },
-            'post5': { title: 'Navigating Corporate Crypto Tax | Cryptisio', desc: 'Sub-ledger solutions for precise cost-basis tracking.' }
+            'about-us': { title: 'Our Ethos | Cryptisio', desc: 'Discover the Cryptisio mandate: radical efficiency, action over theory, and transparent accounting.' },
+            'contact-us': { title: 'Secure Contact | Cryptisio', desc: 'Reach out for treasury consulting, PR pitches, or API integration partnerships.' },
+            'terms-and-privacy': { title: 'Terms & Privacy | Cryptisio', desc: 'Read our legal protocols and terms of service regarding digital asset strategy.' },
+            'intelligence-archive': { title: 'Intelligence Archive | Cryptisio', desc: 'Deep-dive playbooks and guides for decentralizing your enterprise.' },
+            'crypto-payments-checkout': { title: 'Stop Losing International Sales: Crypto Payments | Cryptisio', desc: 'How to bypass legacy gateways and implement crypto checkouts.' },
+            'web3-pr-strategy': { title: 'Cutting Through Web3 Noise: Effective PR | Cryptisio', desc: 'Strategic PR for crypto and Web3 projects.' },
+            'ai-treasury-trading': { title: 'AI in Crypto Trading for Treasuries | Cryptisio', desc: 'Automating treasury risk management with AI algorithms.' },
+            'stablecoin-payroll': { title: 'The Stablecoin Payroll Revolution | Cryptisio', desc: 'Fund international contractor payroll instantly with stablecoins.' },
+            'corporate-crypto-tax': { title: 'Navigating Corporate Crypto Tax | Cryptisio', desc: 'Sub-ledger solutions for precise cost-basis tracking.' }
         };
 
         function navigate(pageId) {
             const pages = document.querySelectorAll('.page');
             pages.forEach(page => page.classList.remove('active'));
+            
             const target = document.getElementById(pageId);
-            if(target) target.classList.add('active');
+            if(target) { target.classList.add('active'); }
             window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if(window.location.hash !== '#' + pageId) {
+                window.history.pushState(null, '', '#' + pageId);
+            }
+
             if(pageMeta[pageId]) {
                 document.title = pageMeta[pageId].title;
                 let metaDesc = document.querySelector('meta[name="description"]');
-                if(!metaDesc) { metaDesc = document.createElement('meta'); metaDesc.name = "description"; document.head.appendChild(metaDesc); }
+                if(!metaDesc) {
+                    metaDesc = document.createElement('meta');
+                    metaDesc.name = "description";
+                    document.head.appendChild(metaDesc);
+                }
                 metaDesc.content = pageMeta[pageId].desc;
             }
             setTimeout(handleScroll, 100);
-        }
-
-        function toggleFaq(element) {
-            element.classList.toggle('active');
-        }
-
-        function updateCalc() {
-            let vol = document.getElementById('volume-slider').value;
-            document.getElementById('vol-display').innerText = "$" + Number(vol).toLocaleString();
-            let legacy = vol * 0.03;
-            let savings = (legacy - 0.05) * 12;
-            document.getElementById('legacy-fee').innerText = "$" + legacy.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0});
-            document.getElementById('annual-savings').innerText = "$" + savings.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0});
         }
 
         function handleScroll() {
@@ -836,9 +472,16 @@
             const windowHeight = window.innerHeight;
             reveals.forEach(reveal => {
                 const elementTop = reveal.getBoundingClientRect().top;
-                if (elementTop < windowHeight - 100) reveal.classList.add('active');
+                if (elementTop < windowHeight - 100) { reveal.classList.add('active'); }
             });
         }
+
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if(hash && document.getElementById(hash)) {
+                navigate(hash);
+            }
+        });
 
         window.addEventListener('scroll', handleScroll);
         handleScroll();
