@@ -29,14 +29,14 @@ nav{background:rgba(2,4,10,0.7);backdrop-filter:blur(24px);-webkit-backdrop-filt
 .faq-container{max-width:1200px;margin:0 auto;} .faq-item{background:rgba(255,255,255,0.02);margin-bottom:25px;border-radius:25px;box-shadow:0 10px 40px rgba(0,0,0,0.3);overflow:hidden;transition:background 0.3s;border:1px solid rgba(255,255,255,0.02);} .faq-item:hover{background:rgba(255,255,255,0.04);} .faq-question{padding:35px 40px;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.8rem;font-weight:700;color:#ffffff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;letter-spacing:-0.5px;} .faq-question::after{content:'▼';font-size:1.4rem;color:#3b82f6;transition:transform 0.4s ease;} .faq-item.active .faq-question::after{transform:rotate(180deg);color:#60a5fa;} .faq-answer{max-height:0;padding:0 40px;color:#94a3b8;font-size:1.4rem;transition:max-height 0.5s ease,padding 0.5s ease;opacity:0;} .faq-item.active .faq-answer{max-height:800px;padding:0 40px 40px 40px;opacity:1;}
 .compact-news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:40px;max-width:1600px;margin:0 auto;} .compact-news-card{position:relative;overflow:hidden;border-radius:35px;padding:40px;background:rgba(255,255,255,0.02);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;transition:transform 0.4s ease;box-shadow:0 20px 40px rgba(0,0,0,0.4);} .compact-news-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,rgba(2,4,10,1) 0%,rgba(2,4,10,0.3) 100%);z-index:1;transition:opacity 0.3s;} .compact-news-card:hover{transform:scale(1.02) translateY(-10px);} .compact-news-card .content{position:relative;z-index:2;} .compact-news-card .date{font-family:'Plus Jakarta Sans',sans-serif;color:#60a5fa;font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:15px;display:block;} .compact-news-card h3{font-family:'Plus Jakarta Sans',sans-serif;color:#ffffff;font-size:2.2rem;line-height:1.2;margin-bottom:15px;font-weight:800;letter-spacing:-1px;} .compact-news-card p{color:#cbd5e1;font-size:1.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:60px;max-width:1800px;margin:0 auto;} .news-card{position:relative;overflow:hidden;border-radius:50px;padding:70px;background:rgba(255,255,255,0.02);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;min-height:550px;transition:transform 0.4s ease;box-shadow:0 30px 60px rgba(0,0,0,0.4);} .news-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,rgba(2,4,10,1) 0%,rgba(2,4,10,0.2) 100%);z-index:1;transition:opacity 0.3s;} 
-.bg-1{background-image:url('https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-2{background-image:url('https://images.unsplash.com/photo-1640161704729-cbe966a08476?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-3{background-image:url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-4{background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-5{background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;}
+.bg-1{background-image:url('https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-2{background-image:url('https://images.unsplash.com/photo-1640161704729-cbe966a08476?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-3{background-image:url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-4{background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-5{background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;} .bg-6{background-image:url('https://images.unsplash.com/photo-1586528116311-ad8ed7c508f0?auto=format&fit=crop&w=1000&q=80');background-size:cover;background-position:center;}
 .news-card:hover{transform:scale(1.02) translateY(-15px);} .news-card .content{position:relative;z-index:2;} .news-card .date{font-family:'Plus Jakarta Sans',sans-serif;color:#60a5fa;font-size:1.2rem;font-weight:800;text-transform:uppercase;letter-spacing:3px;margin-bottom:25px;display:block;} .news-card h3{font-family:'Plus Jakarta Sans',sans-serif;color:#ffffff;font-size:3rem;line-height:1.2;margin-bottom:30px;font-weight:800;letter-spacing:-1px;} .news-card p{color:#cbd5e1;font-size:1.4rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-.article-container{max-width:1100px;margin:60px auto;padding:0 20px;} .featured-image{width:100%;height:650px;object-fit:cover;border-radius:50px;margin-bottom:70px;box-shadow:0 40px 80px rgba(0,0,0,0.6);} article h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:6.5rem;color:#ffffff;margin-bottom:30px;line-height:1.05;letter-spacing:-3px;font-weight:800;} article .meta{font-family:'Plus Jakarta Sans',sans-serif;color:#3b82f6;font-size:1.3rem;font-weight:800;text-transform:uppercase;letter-spacing:3px;margin-bottom:80px;} article p{font-size:1.6rem;color:#cbd5e1;margin-bottom:45px;font-weight:400;line-height:1.9;} article h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:4rem;color:#ffffff;margin:120px 0 50px 0;letter-spacing:-1.5px;font-weight:800;} article h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.5rem;color:#f8fafc;margin:80px 0 30px 0;font-weight:700;letter-spacing:-0.5px;} 
+.article-container{max-width:1200px;margin:60px auto;padding:0 20px;} .featured-image{width:100%;height:650px;object-fit:cover;border-radius:50px;margin-bottom:70px;box-shadow:0 40px 80px rgba(0,0,0,0.6);} article h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:6.5rem;color:#ffffff;margin-bottom:30px;line-height:1.05;letter-spacing:-3px;font-weight:800;} article .meta{font-family:'Plus Jakarta Sans',sans-serif;color:#3b82f6;font-size:1.3rem;font-weight:800;text-transform:uppercase;letter-spacing:3px;margin-bottom:80px;} article p{font-size:1.6rem;color:#cbd5e1;margin-bottom:45px;font-weight:400;line-height:1.9;} article h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:4rem;color:#ffffff;margin:120px 0 50px 0;letter-spacing:-1.5px;font-weight:800;} article h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.5rem;color:#f8fafc;margin:80px 0 30px 0;font-weight:700;letter-spacing:-0.5px;} 
 .insight-callout{font-family:'Inter',sans-serif;font-style:normal;line-height:1.8;background:linear-gradient(135deg,rgba(59,130,246,0.1) 0%,rgba(139,92,246,0.1) 100%);padding:70px;border-radius:40px;margin:100px 0;font-size:1.8rem;color:#ffffff;font-weight:500;box-shadow:0 30px 60px rgba(0,0,0,0.4);border-left:6px solid #3b82f6;} article ul{margin:40px 0 60px 40px;} article li{font-size:1.6rem;color:#cbd5e1;margin-bottom:20px;line-height:1.8;} article strong{color:#ffffff;font-weight:600;} .inline-summary-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:30px;padding:50px;margin:60px 0;box-shadow:0 20px 40px rgba(0,0,0,0.3);}
 .legal-container{max-width:1000px;margin:80px auto;background:rgba(255,255,255,0.02);backdrop-filter:blur(20px);border-radius:60px;padding:100px;box-shadow:0 40px 80px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.03);}
 .fancy-form{background:rgba(255,255,255,0.02);backdrop-filter:blur(40px);box-shadow:0 50px 100px rgba(0,0,0,0.6);padding:120px;border-radius:70px;max-width:1200px;margin:0 auto;border:1px solid rgba(255,255,255,0.02);} .input-group{margin-bottom:50px;text-align:left;} .input-group label{font-family:'Plus Jakarta Sans',sans-serif;display:block;margin-bottom:25px;color:#94a3b8;font-size:1.3rem;text-transform:uppercase;letter-spacing:2px;font-weight:800;} .fancy-form input,.fancy-form select,.fancy-form textarea{width:100%;padding:35px;background:rgba(0,0,0,0.5);border:none;border-radius:30px;color:white;font-size:1.5rem;font-family:'Inter',sans-serif;transition:all 0.3s;box-shadow:inset 0 2px 20px rgba(0,0,0,0.4);} .fancy-form input:focus,.fancy-form select:focus,.fancy-form textarea:focus{outline:none;background:rgba(0,0,0,0.7);box-shadow:inset 0 2px 20px rgba(0,0,0,0.6),0 0 50px rgba(59,130,246,0.25);} .fancy-form textarea{min-height:300px;resize:vertical;} .submit-btn{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 100%);color:white;border:none;padding:35px 70px;font-size:1.6rem;font-weight:800;border-radius:30px;cursor:pointer;width:100%;text-transform:uppercase;letter-spacing:3px;transition:all 0.3s;box-shadow:0 20px 50px rgba(59,130,246,0.4);} .submit-btn:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(59,130,246,0.6);}
 footer{background:#010204;padding:150px 5% 60px 5%;margin-top:150px;position:relative;z-index:10;box-shadow:0 -40px 80px rgba(0,0,0,0.6);} .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.5fr 1.5fr;gap:80px;max-width:1800px;margin:0 auto;margin-bottom:100px;} .footer-brand h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:3rem;color:white;font-weight:800;margin-bottom:30px;display:flex;align-items:center;gap:20px;letter-spacing:-1px;} .footer-brand img{width:55px;height:55px;} .footer-brand p{color:#64748b;font-size:1.4rem;max-width:500px;} .footer-links h4{font-family:'Plus Jakarta Sans',sans-serif;color:#ffffff;font-size:1.6rem;margin-bottom:40px;text-transform:uppercase;letter-spacing:2px;font-weight:800;} .footer-links ul{list-style:none;} .footer-links li{margin-bottom:25px;} .footer-links a{color:#94a3b8;font-weight:400;font-size:1.4rem;transition:color 0.2s;} .footer-links a:hover{color:#3b82f6;} .footer-contact p{color:#94a3b8;font-size:1.4rem;margin-bottom:20px;display:flex;flex-direction:column;} .footer-contact span{color:#ffffff;font-weight:600;font-size:1.5rem;margin-top:5px;} .footer-bottom{text-align:center;color:#475569;font-size:1.3rem;padding-top:60px;box-shadow:0 -20px 50px rgba(0,0,0,0.3);font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:2px;font-weight:600;}
-@media(max-width:1024px){.grid-3,.grid-2,.footer-grid,.metrics-grid,.pulse-grid,.compact-news-grid{grid-template-columns:1fr;} .col-span-2,.col-span-3{grid-column:span 1;} .hero h1{font-size:6rem;} .calc-results{flex-direction:column;gap:40px;} .legal-container{padding:40px;}}
+@media(max-width:1024px){.grid-3,.grid-2,.footer-grid,.metrics-grid,.pulse-grid,.compact-news-grid{grid-template-columns:1fr;} .col-span-2{grid-column:span 1;} .hero h1{font-size:6rem;} .calc-results{flex-direction:column;gap:40px;} .legal-container{padding:40px;}}
 </style>
 </head>
 <body>
@@ -106,22 +106,10 @@ footer{background:#010204;padding:150px 5% 60px 5%;margin-top:150px;position:rel
         <div class="section">
             <div class="section-header reveal"><h2>Immutable Corporate Governance</h2><p>The blockchain is the ultimate accounting ledger. Real-time auditability is here.</p></div>
             <div class="glass-card reveal" style="max-width:1400px;margin:0 auto;text-align:left;">
-                <h3 style="font-size:3.5rem;margin-bottom:30px;color:#60a5fa;">The End of Forensic Accounting</h3>
+                <h3 style="font-size:3.5rem;margin-bottom:30px;color:#60a5fa;font-family:'Plus Jakarta Sans', sans-serif;">The End of Forensic Accounting</h3>
                 <p style="font-size:1.6rem;color:#cbd5e1;margin-bottom:30px;">Traditional corporate accounting relies on reconciling isolated databases. Your bank's ledger, your vendor's ledger, and your internal ERP system must constantly be synced, verified, and audited by third parties to prevent fraud and errors. This creates a massive administrative overhead and leaves room for systemic discrepancies.</p>
                 <p style="font-size:1.6rem;color:#cbd5e1;margin-bottom:30px;">Blockchain infrastructure fundamentally shifts this paradigm. By operating on a shared, immutable public ledger, the transaction <em>is</em> the settlement <em>and</em> the receipt. When a corporate treasury executes a stablecoin payment, the cryptographic hash serves as indisputable proof of the exact time, amount, and counterparty involved. It cannot be altered retroactively.</p>
                 <p style="font-size:1.6rem;color:#cbd5e1;">Modern enterprise sub-ledger software simply reads this on-chain data and ports it directly into standard accounting suites like NetSuite or QuickBooks. The result is real-time, mathematically verifiable corporate governance that drastically reduces the cost and complexity of quarterly audits and ensures perfect regulatory compliance.</p>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-header reveal"><h2>Advisory & Implementation</h2><p>We don't just provide intelligence; we engineer the transition for mid-market and enterprise clients.</p></div>
-            <div class="grid-3">
-                <div class="glass-card reveal" style="text-align:center;"><div class="service-icon">♟️</div><h3>Treasury Strategy</h3><p>Custom frameworks for allocating corporate reserves into digital assets and yield-generating DeFi protocols safely.</p></div>
-                <div class="glass-card reveal reveal-delay-1" style="text-align:center;"><div class="service-icon">⚙️</div><h3>API Integration</h3><p>Technical oversight for merging your existing checkout flows and payroll software with stablecoin settlement rails.</p></div>
-                <div class="glass-card reveal reveal-delay-2" style="text-align:center;"><div class="service-icon">🧾</div><h3>Audit & Compliance</h3><p>Deploying sub-ledger software to ensure every on-chain transaction is flawlessly categorized for your accounting firm.</p></div>
-                <div class="glass-card reveal" style="text-align:center;"><div class="service-icon">🪙</div><h3>Tokenomics Consulting</h3><p>Architecting sustainable supply schedules and utility models for enterprises looking to launch their own branded utility tokens.</p></div>
-                <div class="glass-card reveal reveal-delay-1" style="text-align:center;"><div class="service-icon">🔐</div><h3>Institutional Security</h3><p>Implementing Multi-Party Computation (MPC) wallet architecture to ensure board-level cryptographic control of corporate assets.</p></div>
-                <div class="glass-card reveal reveal-delay-2" style="text-align:center;"><div class="service-icon">🏛️</div><h3>Regulatory Liaison</h3><p>Navigating the complex global web of digital asset classifications, ensuring your corporate structure complies with localized SEC and MiCA frameworks.</p></div>
             </div>
         </div>
 
@@ -170,10 +158,10 @@ footer{background:#010204;padding:150px 5% 60px 5%;margin-top:150px;position:rel
             <div class="news-card bg-3 reveal" onclick="navigate('crypto-payments-checkout')">
                 <div class="content"><span class="date">April 12, 2026</span><h3>Stop Losing International Sales</h3><p>Traditional payment gateways are holding your global expansion back. Here is how to seamlessly integrate crypto checkouts.</p></div>
             </div>
-            <div class="news-card bg-2 reveal reveal-delay-1" onclick="navigate('web3-pr-strategy')">
+            <div class="news-card bg-6 reveal reveal-delay-1" onclick="navigate('web3-pr-strategy')">
                 <div class="content"><span class="date">April 5, 2026</span><h3>Cutting Through Web3 Noise</h3><p>Launching a token or Web3 feature? Discover how to actually get measurable press coverage in an incredibly noisy ecosystem.</p></div>
             </div>
-            <div class="news-card bg-1 reveal reveal-delay-2" onclick="navigate('ai-treasury-trading')">
+            <div class="news-card bg-2 reveal reveal-delay-2" onclick="navigate('ai-treasury-trading')">
                 <div class="content"><span class="date">March 28, 2026</span><h3>Automating the Hustle: AI in Treasury</h3><p>Explore how businesses are utilizing AI algorithms to hedge digital assets in their corporate treasuries.</p></div>
             </div>
             <div class="news-card bg-4 reveal" onclick="navigate('stablecoin-payroll')">
@@ -442,7 +430,11 @@ footer{background:#010204;padding:150px 5% 60px 5%;margin-top:150px;position:rel
             'corporate-crypto-tax': { title: 'Navigating Corporate Crypto Tax | Cryptisio', desc: 'Sub-ledger solutions for precise cost-basis tracking.' }
         };
 
-        function navigate(pageId) {
+        function navigate(pageId, pushToHistory = true) {
+            pageId = pageId.replace(/^\//, ''); 
+            if (!pageId || pageId === '') pageId = 'home'; 
+            if (!document.getElementById(pageId)) pageId = 'home'; 
+
             const pages = document.querySelectorAll('.page');
             pages.forEach(page => page.classList.remove('active'));
             
@@ -450,8 +442,11 @@ footer{background:#010204;padding:150px 5% 60px 5%;margin-top:150px;position:rel
             if(target) { target.classList.add('active'); }
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            if(window.location.hash !== '#' + pageId) {
-                window.history.pushState(null, '', '#' + pageId);
+            if (pushToHistory) {
+                const urlPath = pageId === 'home' ? '/' : '/' + pageId;
+                if (window.location.pathname !== urlPath) {
+                    window.history.pushState({ pageId: pageId }, '', urlPath);
+                }
             }
 
             if(pageMeta[pageId]) {
@@ -476,11 +471,14 @@ footer{background:#010204;padding:150px 5% 60px 5%;margin-top:150px;position:rel
             });
         }
 
+        window.addEventListener('popstate', (event) => {
+            const pageId = event.state && event.state.pageId ? event.state.pageId : window.location.pathname;
+            navigate(pageId, false);
+        });
+
         window.addEventListener('load', () => {
-            const hash = window.location.hash.substring(1);
-            if(hash && document.getElementById(hash)) {
-                navigate(hash);
-            }
+            const path = window.location.pathname;
+            navigate(path, false);
         });
 
         window.addEventListener('scroll', handleScroll);
