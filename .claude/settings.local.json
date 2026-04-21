@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(awk 'NR<=50 {print NR\": \"substr\\($0,1,200\\)}' /Users/niangamadou888/Documents/cryptisio/intelligence-archive/index.html)",
+      "Bash(awk 'NR==34 || NR==35' /Users/niangamadou888/Documents/cryptisio/intelligence-archive/index.html)",
+      "Bash(awk 'NR==4' /Users/niangamadou888/Documents/cryptisio/_source.html)",
+      "Bash(awk 'NR==69 {print substr\\($0,1,400\\)}' /Users/niangamadou888/Documents/cryptisio/ai-treasury-trading/index.html)",
+      "Bash(awk 'NR>=65 && NR<=80 {printf \"%d: %s\\\\n\", NR, substr\\($0, 1, 200\\)}' /Users/niangamadou888/Documents/cryptisio/ai-treasury-trading/index.html)"
+    ]
+  }
+}
